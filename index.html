@@ -9,6 +9,19 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://sultanjewellers.github.io/" />
   <meta name="google-site-verification" content="fmpMthAseTNcyM7hVZooqDk7aTpyNOJWSgm39FQv7Tg" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Sultan Jewellers",
+  "url": "https://sultanjewellers.github.io/",
+  "sameAs": [
+    "https://www.facebook.com/SultanJewellers",
+    "https://www.youtube.com/@SultanJewellersBD",
+    "https://www.instagram.com/sultanjewellersbd",
+  ]
+}
+</script>
 
   <!-- Favicon & App Icons (HTTPS URL required for Google Search Logo/Favicon) -->
   <link rel="icon" type="image/jpeg" sizes="512x512" href="https://sultanjewellers.github.io/images/sultan-jewellers-logo.png" />
@@ -70,12 +83,6 @@
       "postalCode": "1216",
       "addressCountry": "BD"
     },
-    "hasMap": "https://maps.app.goo.gl/MVW2VHUgJoGsh6Rs6",
-    "openingHoursSpecification": [
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Thursday", "Friday", "Saturday"], "opens": "11:00", "closes": "21:00" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday"], "opens": "11:00", "closes": "19:00" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "10:30", "closes": "21:00" }
-    ],
     "sameAs": [
       "https://www.facebook.com/SultanJewellers",
       "https://www.youtube.com/@SultanJewellersBD",
@@ -1094,12 +1101,11 @@
           />
           <figcaption>
             <strong>Sultan Jewellers Gold &amp; Diamond</strong>
-            Certified Gold &amp; Diamond Showroom at FS Square Shopping Mall, Mirpur 10, Dhaka 1216.<br/>
+            Certified Gold &amp; Diamond Showroom at FS Square Shopping Mall, Mirpur 10, Dhaka.<br/>
             Explore Bridal Necklaces, Bangles, Rings, and Diamond. <br/>
-            https://facebook.com/SultanJewellers <br/>
-            https://instagram.com/SultanJewellersBD<br/>
-            https://youtube.com/@SultanJewellersBD<br/>
-            Contact: +8801806-969544.
+            <a href="https://facebook.com/SultanJewellers">https://facebook.com/SultanJewellers</a><br/>
+            <a href="https://instagram.com/SultanJewellersBD">https://instagram.com/SultanJewellersBD</a><br/>
+            <a href="https://youtube.com/@SultanJewellersBD">https://youtube.com/@SultanJewellersBD</a><br/>
           </figcaption>
         </figure>
       </div>
@@ -1166,9 +1172,6 @@
 
       // =========================================================================
       // MULTIPLE SHOWROOM CONFIGURATION (Synced with Google Maps Opening Hours)
-      // 0 = Sunday, 1 = Monday, 2 = Tuesday, 3 = Wednesday, 4 = Thursday, 5 = Friday, 6 = Saturday
-      // =========================================================================
-      const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
       const SHOWROOMS = [
         {
@@ -1184,38 +1187,8 @@
           mapUrl: 'https://maps.app.goo.gl/MVW2VHUgJoGsh6Rs6',
           timeZone: 'Asia/Dhaka',
           // Exact hours synced from Sultan Jewellers Google Maps listing:
-          hours: {
-            0: null, // Sunday: Closed
-            1: { open: [11, 0], close: [19, 0], label: '11:00 AM – 7:00 PM' },
-            2: { open: [11, 0], close: [19, 0], label: '11:00 AM – 7:00 PM' },
-            3: { open: [10, 30], close: [21, 0], label: '10:30 AM – 9:00 PM' },
-            4: { open: [11, 0], close: [21, 0], label: '11:00 AM – 9:00 PM' },
-            5: { open: [11, 0], close: [21, 0], label: '11:00 AM – 9:00 PM' },
-            6: { open: [11, 0], close: [21, 0], label: '11:00 AM – 9:00 PM' }
-          }
         }
-        /*
-        // Example: Notun branch add korar template (uncomment kore details din):
-        ,{
-          id: 'branch-02',
-          area: 'Uttara',
-          badge: 'Branch 02',
-          name: 'Sultan Jewellers — Uttara',
-          address: 'Shop #..., Shopping Mall Name, Uttara, Dhaka',
-          phones: [{ label: '+8801806-000000', tel: '+8801806000000' }],
-          mapUrl: 'https://maps.app.goo.gl/...',
-          timeZone: 'Asia/Dhaka',
-          hours: {
-            0: null,
-            1: { open: [11, 0], close: [21, 0], label: '11:00 AM – 9:00 PM' },
-            2: { open: [11, 0], close: [21, 0], label: '11:00 AM – 9:00 PM' },
-            3: { open: [11, 0], close: [21, 0], label: '11:00 AM – 9:00 PM' },
-            4: { open: [11, 0], close: [21, 0], label: '11:00 AM – 9:00 PM' },
-            5: { open: [11, 0], close: [21, 0], label: '11:00 AM – 9:00 PM' },
-            6: { open: [11, 0], close: [21, 0], label: '11:00 AM – 9:00 PM' }
-          }
-        }
-        */
+
       ];
 
       function formatTime12(h, m) {
