@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sultan Jewellers Gold &amp; Diamond</title>
-  <meta name="description" content="Sultan Jewellers (Gold &amp; Diamond) at Shop #102-104, FS Square Shopping Mall (Ground Floor), Mirpur 10, Dhaka 1216. Certified 22K, 21K &amp; 18K Gold and Diamond Jewellery. Call +8801806-969544." />
-  <meta name="keywords" content="Sultan Jewellers, Sultan Jewellers Mirpur 10, Sultan Jewellers Dhaka, Sultan Jewellers Gold &amp; Diamond, Gold shop Mirpur 10, 22K gold Dhaka, jewellery Mirpur 10" />
+  <meta name="description" content="Sultan Jewellers (Gold &amp; Diamond) at Shop #102-104, FS Square Shopping Mall (Ground Floor), Mirpur 10, Dhaka 1216. Live Gold Price. Certified 22K, 21K &amp; 18K Gold and Diamond Jewellery. Explore Bridal Necklaces, Bangles, Rings, and Diamond. <br/>." />
+  <meta name="keywords" content="Sultan Jewellers, Sultan Jewellers Mirpur 10, Sultan Jewellers Dhaka, Gold Price, BD Gold Price, BAJUS Gold Price, Sultan Jewellers Gold &amp; Diamond, Gold shop Mirpur 10, 22K gold Dhaka, jewellery Mirpur 10" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://sultanjewellers.github.io/" />
   <meta name="google-site-verification" content="fmpMthAseTNcyM7hVZooqDk7aTpyNOJWSgm39FQv7Tg" />
@@ -1109,7 +1109,6 @@
           <figcaption>
             <strong>Sultan Jewellers Gold &amp; Diamond</strong>
             Certified Gold &amp; Diamond Showroom at FS Square Shopping Mall, Mirpur 10, Dhaka.<br/>
-            Explore Bridal Necklaces, Bangles, Rings, and Diamond. <br/>
             https://facebook.com/SultanJewellers<br/>
             https://instagram.com/SultanJewellersBD<br/>
             https://youtube.com/@SultanJewellersBD<br/>
@@ -1391,5 +1390,153 @@
 
     })();
   </script>
+  <!-- Gold Price Widget Button & Popup -->
+<style>
+  /* ফ্লোটিং বাটন ডিজাইন */
+  .gprice-open-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9998;
+    background: linear-gradient(135deg, #d4af37, #f0d27a);
+    color: #0b0e14;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    font-family: inherit;
+  }
+
+  .gprice-open-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+  }
+
+  /* পপআপ (Modal) ডিজাইন */
+  .gprice-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(6, 8, 13, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+
+  .gprice-modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .gprice-modal-box {
+    position: relative;
+    background: #101624;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-radius: 18px;
+    padding: 24px 16px 18px;
+    max-width: 440px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 28px rgba(212, 175, 55, 0.18);
+    transform: translateY(15px) scale(0.97);
+    transition: transform 0.3s ease;
+  }
+
+  .gprice-modal-overlay.show .gprice-modal-box {
+    transform: translateY(0) scale(1);
+  }
+
+  .gprice-modal-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    background: rgba(255, 255, 255, 0.06);
+    color: #f0d27a;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+  }
+
+  .gprice-modal-close:hover {
+    background: rgba(212, 175, 55, 0.22);
+    border-color: #f0d27a;
+  }
+
+  .gprice-widget-wrap {
+    margin-top: 10px;
+    text-align: center;
+  }
+</style>
+
+<!-- বাটন -->
+<button type="button" id="gpriceOpenBtn" class="gprice-open-btn">
+  Live Gold Price
+</button>
+
+<!-- পপআপ -->
+<div id="gpriceModal" class="gprice-modal-overlay" aria-hidden="true">
+  <div class="gprice-modal-box" role="dialog" aria-modal="true" aria-label="Live Gold Price">
+    <button type="button" class="gprice-modal-close" id="gpriceModalClose" aria-label="Close">&times;</button>
+    <div class="gprice-widget-wrap">
+      <script src="https://gprice-image.ai.studio/widget.js" data-theme="dark" data-lang="en" data-unit="both" data-shop="সুলতান জুয়েলার্স" async></script>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const modal = document.getElementById('gpriceModal');
+    const openBtn = document.getElementById('gpriceOpenBtn');
+    const closeBtn = document.getElementById('gpriceModalClose');
+
+    function openModal() {
+      modal.classList.add('show');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeModal() {
+      modal.classList.remove('show');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    // বাটনে ক্লিক করলে পপআপ ওপেন হবে
+    openBtn.addEventListener('click', openModal);
+
+    // ক্রস বাটনে ক্লিক করলে বন্ধ হবে
+    closeBtn.addEventListener('click', closeModal);
+
+    // পপআপের বাইরে ক্লিক করলে বন্ধ হবে
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeModal();
+    });
+
+    // Escape বাটন চাপলে বন্ধ হবে
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('show')) closeModal();
+    });
+  })();
+</script>
 </body>
 </html>
