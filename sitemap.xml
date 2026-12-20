@@ -1,18 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sultanjewellers.github.io/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>weekly</changefreq>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>daily</changefreq>
     <priority>1.0</priority>
-    <image:image>
-      <image:loc>https://sultanjewellers.github.io/images/sultan-jewellers-logo.jpg</image:loc>
-      <image:title>Sultan Jewellers Official Logo — Mirpur 10, Dhaka</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://sultanjewellers.github.io/images/sultan-jewellers-mirpur-10-cover.jpg</image:loc>
-      <image:title>Sultan Jewellers Gold and Diamond Necklace Cover — Mirpur 10, Dhaka</image:title>
-    </image:image>
+  </url>
+  <url>
+    <loc>https://sultanjewellers.github.io/live-gold-price/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://sultanjewellers.github.io/gold-calculator/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
 </urlset>
