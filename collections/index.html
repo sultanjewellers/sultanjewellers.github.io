@@ -16,11 +16,11 @@
   <meta property="og:title" content="Gold &amp; Diamond Jewellery Collections | Sultan Jewellers" />
   <meta property="og:description" content="Browse hallmarked Gold &amp; certified Diamond designs from Sultan Jewellers, Mirpur 10, Dhaka. Filter by category, purity, origin, or price and inquire directly on WhatsApp." />
   <meta property="og:url" content="https://sultanjewellers.github.io/collections/" />
-  <meta property="og:image" content="https://sultanjewellers.github.io/images/sultan-jewellers-logo.webp" />
+  <meta property="og:image" content="https://sultanjewellers.github.io/images/sultan-jewellers-cover.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Gold &amp; Diamond Jewellery Collections | Sultan Jewellers" />
   <meta name="twitter:description" content="Certified 22K/21K Gold &amp; 18K Diamond jewellery collections at Sultan Jewellers, Mirpur 10, Dhaka." />
-  <meta name="twitter:image" content="https://sultanjewellers.github.io/images/sultan-jewellers-logo.webp" />
+  <meta name="twitter:image" content="https://sultanjewellers.github.io/images/sultan-jewellers-cover.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -242,7 +242,7 @@
      * 2. Choose "Comma-separated values (.csv)" and click Publish
      * 3. Paste that CSV URL between the quotes below:
      * ================================================================= */
-    const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSSfcelxye-8YK-NLpSRNeGO5_jafiOEI7CPoUxEpoRB8UcwzqcVI4WN7LVXeNcDcccGieWh53hvOsk/pub?output=csvhttps://docs.google.com/spreadsheets/d/e/2PACX-1vSSfcelxye-8YK-NLpSRNeGO5_jafiOEI7CPoUxEpoRB8UcwzqcVI4WN7LVXeNcDcccGieWh53hvOsk/pubhtml?gid=552536477&single=true';
+    const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSSfcelxye-8YK-NLpSRNeGO5_jafiOEI7CPoUxEpoRB8UcwzqcVI4WN7LVXeNcDcccGieWh53hvOsk/pub?output=csv';
 
     const PRODUCTS = [
       // --- GOLD COLLECTION (Code matches photo filename: images/collections/GNEC000001.webp) ---
@@ -651,9 +651,11 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeQuickView(); });
 
     // Populate Origin dropdown dynamically from PRODUCTS
-    (function populateOrigins() {
+    function populateOrigins() {
       const sel = document.getElementById('sjOrigin');
       if (!sel) return;
+      const prev = state.origin || 'all';
+      sel.innerHTML = '<option value="all">All Origins</option>';
       const origins = Array.from(new Set(PRODUCTS.map(p => p.origin).filter(Boolean))).sort();
       origins.forEach(o => {
         const opt = document.createElement('option');
@@ -661,8 +663,18 @@
         opt.textContent = o;
         sel.appendChild(opt);
       });
-      sel.addEventListener('change', e => { state.origin = e.target.value; renderAll(); });
-    })();
+      if (prev !== 'all' && origins.includes(prev)) {
+        sel.value = prev;
+      } else {
+        sel.value = 'all';
+        state.origin = 'all';
+      }
+      if (!sel.dataset.sjBound) {
+        sel.addEventListener('change', e => { state.origin = e.target.value; renderAll(); });
+        sel.dataset.sjBound = '1';
+      }
+    }
+    populateOrigins();
 
     // Shareable link (#CODE) copy inside Details popup
     let activeQvId = '';
@@ -738,9 +750,10 @@
       const out = [];
       for (let r = 1; r < rows.length; r++) {
         const cols = rows[r];
-        const code = (iCode >= 0 ? cols[iCode] : '').trim().toUpperCase();
+        const val = (i) => (i >= 0 && cols[i] != null ? String(cols[i]).trim() : '');
+        const code = val(iCode).toUpperCase();
         if (!code) continue;
-        const status = (iStat >= 0 ? cols[iStat] : 'active').toLowerCase();
+        const status = (iStat >= 0 && val(iStat) ? val(iStat) : 'active').toLowerCase();
         if (['inactive', 'hidden', 'draft', 'sold', 'no', 'off'].includes(status)) continue;
 
         const metalRaw = (iMetal >= 0 ? cols[iMetal] : '').toLowerCase();
@@ -789,13 +802,16 @@
       const csvUrl = (GOOGLE_SHEET_CSV_URL || '').trim();
       if (!csvUrl || !/^https:\/\//i.test(csvUrl)) return;
       try {
-        const res = await fetch(csvUrl, { cache: 'no-store', credentials: 'omit' });
+        const bustUrl = csvUrl + (csvUrl.includes('?') ? '&' : '?') + '_t=' + Date.now();
+        const res = await fetch(bustUrl);
         if (!res.ok) return;
         const text = await res.text();
         const parsed = mapCsvToProducts(text);
         if (parsed.length > 0) {
           PRODUCTS.splice(0, PRODUCTS.length, ...parsed);
+          populateOrigins();
           renderAll();
+          console.log('[Sultan Jewellers] Loaded live sheet products:', parsed.length);
           updateSavedBadge();
           // Re-check shareable #CODE hash after live load
           if (location.hash && location.hash.length > 1) {
