@@ -151,8 +151,8 @@
     <!-- Sections Container (Renders Separate Gold & Diamond Sections!) -->
         <div class="sj-rate-bar" aria-label="Gold Rate per Gram">
       <div>
-        <div class="sj-rate-title">Gold Price Calculator (8% Making Included)</div>
-        <div class="sj-rate-sub">Per-gram rate by purity · Auto-syncs from Live Gold Price popup or edit rate manually</div>
+        <div class="sj-rate-title">Today's Gold Rate (Incl. 8% Making)</div>
+        <div class="sj-rate-sub">Prices auto-calculate by purity &amp; weight</div>
       </div>
       <div class="sj-rate-inputs">
         <label class="sj-rate-pill"><strong>22K</strong> ৳<input type="number" id="sjRate22" value="17460" min="0" step="10" aria-label="22K Gold rate per gram" />/g</label>
@@ -163,7 +163,7 @@
       <div class="sj-sync-row">
         <div class="sj-sync-status">
           <span class="sj-sync-dot" id="sjColSyncDot" aria-hidden="true"></span>
-          <span id="sjColSyncText">Checking Live Gold Price popup…</span>
+          <span id="sjColSyncText">Estimated Gold Price · Live Rate Sync</span>
         </div>
         <div class="sj-sync-actions">
           <button type="button" class="sj-sync-btn" id="sjColSyncBtn">Sync Live Rate</button>
@@ -975,7 +975,7 @@
     function syncGoldPricesFromLivePopup(manualTrigger) {
       const wrap = document.querySelector('#gpriceModal .gprice-widget-wrap');
       if (!wrap) {
-        setColSyncStatus('manual', 'Live popup unavailable — using default/edited rates');
+        setColSyncStatus('manual', 'Estimated Gold Price · Based on current rate');
         return false;
       }
       const parsed = parseLivePerGramRates(collectWidgetText(wrap));
@@ -991,13 +991,13 @@
         reflectRateInputs();
         saveLiveRates();
         if (changed || manualTrigger) renderAll();
-        setColSyncStatus('synced', `Auto-synced from Live Gold Price (${keys.join(', ')}) · +8% making`);
+        setColSyncStatus('synced', `Live Rate Synced (${keys.join(', ')}) · Incl. 8% Making`);
         return true;
       }
       if (wrap.querySelector('iframe')) {
-        setColSyncStatus('manual', 'Live widget loaded in external frame — tap Open Live Popup to verify or edit rates');
+        setColSyncStatus('manual', 'Tap Open Live Popup to view latest BAJUS rate');
       } else {
-        setColSyncStatus('manual', 'Waiting for Live Gold Price widget — using default rates (+8% making)');
+        setColSyncStatus('manual', 'Estimated Gold Price · Based on current rate');
       }
       return false;
     }
