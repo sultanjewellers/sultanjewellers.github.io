@@ -106,7 +106,7 @@
       <p style="margin-top: 6px;">Hotline: +8801806-969544 • +8801806-969545</p>
     </footer>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <!-- বাটন -->
+    <!-- বাটন -->
 <button type="button" id="gpriceOpenBtn" class="gprice-open-btn">
   Live Gold Price
 </button>
@@ -117,5 +117,37 @@
     <button type="button" class="gprice-modal-close" id="gpriceModalClose" aria-label="Close">&times;</button>
     <div class="gprice-widget-wrap">
       <script src="https://gprice-image.ai.studio/widget.js" data-theme="dark" data-lang="en" data-unit="both" data-shop="সুলতান জুয়েলার্স" async></script>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const modal = document.getElementById('gpriceModal');
+    const openBtn = document.getElementById('gpriceOpenBtn');
+    const closeBtn = document.getElementById('gpriceModalClose');
+    if (!modal || !openBtn || !closeBtn) return;
+
+    function openModal() {
+      modal.classList.add('show');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeModal() {
+      modal.classList.remove('show');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    openBtn.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('show')) closeModal();
+    });
+  })();
+</script>
+
 </body>
 </html>
