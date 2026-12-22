@@ -425,8 +425,12 @@
       if (!src) {
         return `<div class="sj-media-wrap">${fbInner}</div>`;
       }
+      const isRemote = /^https?:\/\//i.test(src) || /^data:/i.test(src);
+      const baseStem = isRemote ? '' : src.replace(/\.(webp|jpg|jpeg|png|avif|gif)$/i, '');
+      const initialSrc = baseStem ? (baseStem + '.webp') : src;
+      const baseAttr = baseStem ? ` data-base="${escHtml(baseStem)}" data-try="0"` : '';
       return `<div class="sj-media-wrap">
-        <img class="sj-prod-photo" src="${escHtml(src)}" alt="${escHtml(item.category + ' - ' + item.id)}" loading="lazy" decoding="async" data-fb="1">
+        <img class="sj-prod-photo" src="${escHtml(initialSrc)}" alt="${escHtml(item.category + ' - ' + item.id)}" loading="lazy" decoding="async" data-fb="1"${baseAttr}>
         ${fbInner}
       </div>`;
     }
@@ -900,10 +904,18 @@
     }
 
 
-    // Clean capture-phase fallback for missing product photos (zero inline onerror)
+    // Multi-extension auto photo loader (.webp -> .jpg -> .jpeg -> .png -> branded fallback)
+    const PHOTO_EXTS = ['webp', 'jpg', 'jpeg', 'png'];
     document.addEventListener('error', function (e) {
       const img = e.target;
       if (img && img.tagName === 'IMG' && img.dataset && img.dataset.fb === '1') {
+        const stem = img.dataset.base || '';
+        const nextIdx = parseInt(img.dataset.try || '0', 10) + 1;
+        if (stem && nextIdx < PHOTO_EXTS.length) {
+          img.dataset.try = String(nextIdx);
+          img.src = stem + '.' + PHOTO_EXTS[nextIdx];
+          return;
+        }
         img.style.display = 'none';
         if (img.nextElementSibling) img.nextElementSibling.classList.add('is-visible');
       }
