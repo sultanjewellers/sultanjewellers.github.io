@@ -16,11 +16,11 @@
   <meta property="og:title" content="Gold &amp; Diamond Jewellery Collections | Sultan Jewellers" />
   <meta property="og:description" content="Browse hallmarked Gold &amp; certified Diamond designs from Sultan Jewellers, Mirpur 10, Dhaka. Filter by category, purity, origin, or price and inquire directly on WhatsApp." />
   <meta property="og:url" content="https://sultanjewellers.github.io/collections/" />
-  <meta property="og:image" content="https://sultanjewellers.github.io/images/sultan-jewellers-logo.webp" />
+  <meta property="og:image" content="https://sultanjewellers.github.io/images/sultan-jewellers-cover.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Gold &amp; Diamond Jewellery Collections | Sultan Jewellers" />
   <meta name="twitter:description" content="Certified 22K/21K Gold &amp; 18K Diamond jewellery collections at Sultan Jewellers, Mirpur 10, Dhaka." />
-  <meta name="twitter:image" content="https://sultanjewellers.github.io/images/sultan-jewellers-logo.webp" />
+  <meta name="twitter:image" content="https://sultanjewellers.github.io/images/sultan-jewellers-cover.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -42,7 +42,7 @@
       "@type": "JewelryStore",
       "name": "Sultan Jewellers",
       "url": "https://sultanjewellers.github.io/",
-      "image": "https://sultanjewellers.github.io/images/sultan-jewellers-logo.webp",
+      "image": "https://sultanjewellers.github.io/images/sultan-jewellers-cover.webp",
       "telephone": "+8801806969544",
       "address": {
         "@type": "PostalAddress",
@@ -112,7 +112,7 @@
     <!-- Filter Toolbar -->
     <div class="sj-filter-bar">
       <div class="sj-filter-top">
-        <input type="search" id="sjSearch" class="sj-f-input" placeholder="Search category or code (e.g. Necklace, GNEC000001)..." />
+        <input type="search" id="sjSearch" class="sj-f-input" placeholder="Search category or code (e.g. Necklace, CHU000441, DNOS000361)..." />
         <select id="sjPurity" class="sj-f-select" aria-label="Filter by purity">
           <option value="all">All Purities</option>
           <option value="22K">22K Gold</option>
@@ -149,6 +149,29 @@
     </div>
 
     <!-- Sections Container (Renders Separate Gold & Diamond Sections!) -->
+        <div class="sj-rate-bar" aria-label="Gold Rate per Gram">
+      <div>
+        <div class="sj-rate-title">Gold Price Calculator (8% Making Included)</div>
+        <div class="sj-rate-sub">Per-gram rate by purity · Auto-syncs from Live Gold Price popup or edit rate manually</div>
+      </div>
+      <div class="sj-rate-inputs">
+        <label class="sj-rate-pill"><strong>22K</strong> ৳<input type="number" id="sjRate22" value="17460" min="0" step="10" aria-label="22K Gold rate per gram" />/g</label>
+        <label class="sj-rate-pill"><strong>21K</strong> ৳<input type="number" id="sjRate21" value="16675" min="0" step="10" aria-label="21K Gold rate per gram" />/g</label>
+        <label class="sj-rate-pill"><strong>18K</strong> ৳<input type="number" id="sjRate18" value="15685" min="0" step="10" aria-label="18K Gold rate per gram" />/g</label>
+        <span class="sj-rate-pill"><strong>Making</strong> 8%</span>
+      </div>
+      <div class="sj-sync-row">
+        <div class="sj-sync-status">
+          <span class="sj-sync-dot" id="sjColSyncDot" aria-hidden="true"></span>
+          <span id="sjColSyncText">Checking Live Gold Price popup…</span>
+        </div>
+        <div class="sj-sync-actions">
+          <button type="button" class="sj-sync-btn" id="sjColSyncBtn">Sync Live Rate</button>
+          <button type="button" class="sj-sync-btn" id="sjColOpenLiveBtn">Open Live Popup</button>
+        </div>
+      </div>
+    </div>
+
     <div id="sjSectionsHost"></div>
   </main>
 
@@ -212,6 +235,7 @@
   </div>
 </div>
 
+  <script src="products-data.js"></script>
   <script>
   (function () {
     /* =================================================================
@@ -242,34 +266,26 @@
      * 2. Choose "Comma-separated values (.csv)" and click Publish
      * 3. Paste that CSV URL between the quotes below:
      * ================================================================= */
-const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/1RQUVhcTBv31Mxi6srIyi2UHPx8k5_GJpD2_k_gE3E_o/gviz/tq?tqx=out:csv';
-    const PRODUCTS = [
-      // --- GOLD COLLECTION (Code matches photo filename: images/collections/GNEC000001.webp) ---
-      { id: 'GNEC000001', metal: 'gold', category: 'Necklace', purity: '22K', weightGrams: 39.61, origin: 'Bangladesh', featured: true, icon: 'necklace' },
-      { id: 'GCHU000001', metal: 'gold', category: 'Churi', purity: '22K', weightGrams: 23.33, origin: 'Dubai', featured: true, icon: 'bangle' },
-      { id: 'GEAR000001', metal: 'gold', category: 'Earring', purity: '22K', weightGrams: 7.53, origin: 'India', featured: true, icon: 'earring' },
-      { id: 'GRIN000001', metal: 'gold', category: 'Ring', purity: '21K', weightGrams: 3.28, origin: 'Dubai', featured: true, icon: 'ring' },
-      { id: 'GBAN000001', metal: 'gold', category: 'Bangle', purity: '22K', weightGrams: 20.41, origin: 'Bangladesh', featured: false, icon: 'bangle' },
-      { id: 'GLOC000001', metal: 'gold', category: 'Locket', purity: '22K', weightGrams: 5.83, origin: 'Singapore', featured: false, icon: 'chain' },
-      { id: 'GWRI000001', metal: 'gold', category: 'Wristlet', purity: '21K', weightGrams: 13.12, origin: 'Italy', featured: false, icon: 'bangle' },
-      { id: 'GNEC000002', metal: 'gold', category: 'Necklace', purity: '22K', weightGrams: 48.60, origin: 'India', featured: false, icon: 'necklace' },
-      { id: 'GEAR000002', metal: 'gold', category: 'Earring', purity: '22K', weightGrams: 12.64, origin: 'Dubai', featured: false, icon: 'earring' },
-      { id: 'GRIN000002', metal: 'gold', category: 'Ring', purity: '22K', weightGrams: 3.65, origin: 'Turkey', featured: false, icon: 'ring' },
-      { id: 'GCHU000002', metal: 'gold', category: 'Churi', purity: '22K', weightGrams: 27.70, origin: 'Bangladesh', featured: false, icon: 'bangle' },
-      { id: 'GLOC000002', metal: 'gold', category: 'Locket', purity: '21K', weightGrams: 4.37, origin: 'Singapore', featured: false, icon: 'chain' },
+    const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/1RQUVhcTBv31Mxi6srIyi2UHPx8k5_GJpD2_k_gE3E_o/gviz/tq?tqx=out:csv';
 
-      // --- DIAMOND COLLECTION (Fixed Price + GWT, NWT, DWT, CODE, PURITY, Stock, Cert) ---
-      { id: 'DRIN000001', metal: 'diamond', category: 'Ring', purity: '18K', gwt: '3.89g', nwt: '3.80g', dwt: '0.45 ct', price: 68500, origin: 'Belgium', cert: 'Hallmarked 18K · Certified Natural Diamond', featured: true, icon: 'ring' },
-      { id: 'DNOS000001', metal: 'diamond', category: 'Nosepin', purity: '18K', gwt: '1.12g', nwt: '1.10g', dwt: '0.12 ct', price: 22500, origin: 'India', cert: 'Hallmarked 18K · Certified Natural Diamond', featured: true, icon: 'earring' },
-      { id: 'DEAR000001', metal: 'diamond', category: 'Earring', purity: '18K', gwt: '4.22g', nwt: '4.10g', dwt: '0.60 ct', price: 89000, origin: 'Dubai', cert: 'Hallmarked 18K · Certified Natural Diamond', featured: true, icon: 'earring' },
-      { id: 'DTON000001', metal: 'diamond', category: 'Pendant / Set', purity: '18K', gwt: '14.62g', nwt: '14.20g', dwt: '2.10 ct', price: 295000, origin: 'India', cert: 'Hallmarked 18K · Certified Natural Diamond', featured: true, icon: 'necklace' },
-      { id: 'DRIN000002', metal: 'diamond', category: 'Ring', purity: '18K', gwt: '4.76g', nwt: '4.60g', dwt: '0.80 ct', price: 118000, origin: 'Belgium', cert: 'Hallmarked 18K · Certified Natural Diamond', featured: false, icon: 'ring' },
-      { id: 'DNOS000002', metal: 'diamond', category: 'Nosepin', purity: '18K', gwt: '1.25g', nwt: '1.22g', dwt: '0.15 ct', price: 27500, origin: 'India', cert: 'Hallmarked 18K · Certified Natural Diamond', featured: false, icon: 'earring' },
-      { id: 'DEAR000002', metal: 'diamond', category: 'Earring', purity: '18K', gwt: '5.58g', nwt: '5.40g', dwt: '0.92 ct', price: 132000, origin: 'Singapore', cert: 'Hallmarked 18K · Certified Natural Diamond', featured: false, icon: 'earring' },
-      { id: 'DTON000002', metal: 'diamond', category: 'Pendant / Set', purity: '18K', gwt: '3.16g', nwt: '3.10g', dwt: '0.32 ct', price: 54500, origin: 'Dubai', cert: 'Hallmarked 18K · Certified Natural Diamond', featured: false, icon: 'chain' }
-    ];
+    const GOLD_RATES_PER_GRAM = { '22K': 17460, '21K': 16675, '18K': 15685 };
+    const GOLD_MAKING_PCT = 8; // 8% Making Charge included on Gold price
 
-    const PAGE_SIZE_PER_SECTION = 4; // Demo batch size (on live site use 8 or 12)
+    function getGoldRate(purity) {
+      const p = String(purity || '22K').toUpperCase();
+      return GOLD_RATES_PER_GRAM[p] || GOLD_RATES_PER_GRAM['22K'] || 0;
+    }
+
+    function calcGoldPricing(item) {
+      const rate = getGoldRate(item.purity);
+      const base = (item.weightGrams || 0) * rate;
+      const making = base * (GOLD_MAKING_PCT / 100);
+      return { rate, base, making, total: base + making };
+    }
+
+    const PRODUCTS = Array.isArray(window.SJ_PRODUCTS) ? window.SJ_PRODUCTS.slice() : [];
+
+    const PAGE_SIZE_PER_SECTION = 12; // Demo batch size (on live site use 8 or 12)
     const SAVED_KEY = 'sj_wishlist_v1';
     let savedIds = [];
     try {
@@ -299,10 +315,11 @@ const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/1RQUVhcTBv3
     function waLink(item) {
       let msg;
       if (item.metal === 'diamond') {
-        msg = `Assalamu Alaikum Sultan Jewellers, I would like to ORDER this Diamond ${item.category} (Code: ${item.id}, Origin: ${item.origin}, Purity: ${item.purity}, GWT: ${item.gwt}, NWT: ${item.nwt}, DWT: ${item.dwt}, Price: ${fmtBDT(item.price)}).`;
+        msg = `Assalamu Alaikum Sultan Jewellers, I would like to ORDER this Diamond ${item.category} (Code: ${item.id}, ${item.origin ? `Origin: ${item.origin}, ` : ''}Purity: ${item.purity}, GWT: ${item.gwt}, NWT: ${item.nwt}, DWT: ${item.dwt}, Price: ${fmtBDT(item.price)}).`;
       } else {
         const varp = gramsToVarp(item.weightGrams);
-        msg = `Assalamu Alaikum Sultan Jewellers, please share the price for: ${item.category} (Code: ${item.id}, Origin: ${item.origin}, ${item.purity}, Weight: ${item.weightGrams.toFixed(2)}g).`;
+        const gp = calcGoldPricing(item);
+        msg = `Assalamu Alaikum Sultan Jewellers, I would like to inquire about: ${item.category} (Code: ${item.id}, ${item.origin ? `Origin: ${item.origin}, ` : ''}${item.purity}, Weight: ${item.weightGrams.toFixed(2)}g, Est. Price incl. ${GOLD_MAKING_PCT}% making: ${fmtBDT(gp.total)}).`;
       }
       return `https://wa.me/8801806969544?text=${encodeURIComponent(msg)}`;
     }
@@ -337,13 +354,13 @@ const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/1RQUVhcTBv3
           if (state.priceRange === '50to150' && (item.price < 50000 || item.price > 150000)) return false;
           if (state.priceRange === 'over150' && item.price <= 150000) return false;
         }
-        if (q && !(item.id.toLowerCase().includes(q) || item.category.toLowerCase().includes(q) || item.origin.toLowerCase().includes(q))) return false;
+        if (q && !(item.id.toLowerCase().includes(q) || item.category.toLowerCase().includes(q) || (item.origin || '').toLowerCase().includes(q))) return false;
         return true;
       });
       if (state.sort === 'code') res.sort((a, b) => a.id.localeCompare(b.id));
       else if (state.sort === 'category') res.sort((a, b) => a.category.localeCompare(b.category) || a.id.localeCompare(b.id));
-      else if (state.sort === 'price_asc') res.sort((a, b) => (a.price || Infinity) - (b.price || Infinity));
-      else if (state.sort === 'price_desc') res.sort((a, b) => (b.price || 0) - (a.price || 0));
+      else if (state.sort === 'price_asc') res.sort((a, b) => (a.metal === 'diamond' ? a.price : calcGoldPricing(a).total) - (b.metal === 'diamond' ? b.price : calcGoldPricing(b).total));
+      else if (state.sort === 'price_desc') res.sort((a, b) => (b.metal === 'diamond' ? b.price : calcGoldPricing(b).total) - (a.metal === 'diamond' ? a.price : calcGoldPricing(a).total));
       else res.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
       return res;
     }
@@ -400,15 +417,20 @@ const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/1RQUVhcTBv3
              <div class="sj-dspec"><span>NWT</span><strong>${escHtml(item.nwt)}</strong></div>
              <div class="sj-dspec"><span>DWT</span><strong>${escHtml(item.dwt)}</strong></div>
            </div>`
-        : `<div class="sj-prod-spec">Weight: <strong>${item.weightGrams.toFixed(2)} g</strong></div>
-           <div class="sj-gold-varp">${gramsToVarp(item.weightGrams)}</div>`;
+        : (() => {
+           const gp = calcGoldPricing(item);
+           return `<div class="sj-gold-price">${fmtBDT(gp.total)}</div>
+                   <div class="sj-gold-making-note">Incl. ${GOLD_MAKING_PCT}% making (${escHtml(item.purity)})</div>
+                   <div class="sj-prod-spec">Weight: <strong>${item.weightGrams.toFixed(2)} g</strong></div>
+                   <div class="sj-gold-varp">${gramsToVarp(item.weightGrams)}</div>`;
+         })();
 
       return `<article class="sj-prod-card${isD ? ' diamond' : ''}" data-id="${escHtml(item.id)}">
         <div class="sj-prod-thumb">
           <span class="sj-prod-badge">${escHtml(item.purity)}</span>
           <button type="button" class="sj-heart-btn${isSaved ? ' saved' : ''}" data-save="${escHtml(item.id)}" aria-label="Save design">${heartSvg(isSaved)}</button>
           ${renderProductMedia(item, false)}
-          <span class="sj-origin-tag">${escHtml(item.origin)}</span>
+          ${item.origin ? `<span class="sj-origin-tag">${escHtml(item.origin)}</span>` : ''}
           <span class="sj-prod-code">${escHtml(item.id)}</span>
         </div>
         <div class="sj-prod-info">
@@ -455,7 +477,7 @@ const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/1RQUVhcTBv3
       const img = document.getElementById('sjQvImg');
       img.className = 'sj-qv-img' + (isD ? ' diamond' : '');
       img.innerHTML = renderProductMedia(item, true);
-      document.getElementById('sjQvCat').textContent = (isD ? 'Diamond' : 'Gold') + ' · ' + item.origin;
+      document.getElementById('sjQvCat').textContent = (isD ? 'Diamond' : 'Gold') + (item.origin ? ' · ' + item.origin : '');
       document.getElementById('sjQvCat').style.color = isD ? '#93c5fd' : 'var(--gold-300)';
       document.getElementById('sjQvTitle').textContent = item.category;
 
@@ -472,9 +494,19 @@ const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/1RQUVhcTBv3
           <div class="sj-qv-cell"><span>NWT</span><strong>${item.nwt}</strong></div>
           <div class="sj-qv-cell" style="grid-column:1 / -1;"><span>DWT (Diamond Weight)</span><strong>${item.dwt}</strong></div>`;
       } else {
-        priceEl.classList.add('sj-hidden');
+        const gp = calcGoldPricing(item);
+        priceEl.textContent = fmtBDT(gp.total);
+        priceEl.classList.remove('sj-hidden');
         certEl.classList.add('sj-hidden');
         document.getElementById('sjQvMeta').innerHTML = `
+          <div class="sj-qv-cell" style="grid-column:1 / -1;">
+            <span>Price Breakdown (${escHtml(item.purity)} @ ${fmtBDT(gp.rate)}/g)</span>
+            <div class="sj-qv-breakdown" style="margin:4px 0 0;">
+              <div class="sj-qv-bd-row"><span>Gold Value (${item.weightGrams.toFixed(2)}g)</span><strong>${fmtBDT(gp.base)}</strong></div>
+              <div class="sj-qv-bd-row"><span>Making Charge (${GOLD_MAKING_PCT}%)</span><strong>${fmtBDT(gp.making)}</strong></div>
+              <div class="sj-qv-bd-row total"><span>Estimated Total</span><strong>${fmtBDT(gp.total)}</strong></div>
+            </div>
+          </div>
           <div class="sj-qv-cell"><span>Code</span><strong>${item.id}</strong></div>
           <div class="sj-qv-cell"><span>Purity</span><strong>${item.purity}</strong></div>
           <div class="sj-qv-cell"><span>Weight (Grams)</span><strong>${item.weightGrams.toFixed(2)} g</strong></div>
@@ -587,9 +619,9 @@ const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/1RQUVhcTBv3
         const msgLines = ['Assalamu Alaikum Sultan Jewellers, I saved these ' + items.length + ' designs:'];
         items.forEach((it, i) => {
           if (it.metal === 'diamond') {
-            msgLines.push((i + 1) + '. ' + it.category + ' | Code: ' + it.id + ' | Origin: ' + it.origin + ' | ' + it.purity + ' | GWT: ' + it.gwt + ', NWT: ' + it.nwt + ', DWT: ' + it.dwt + ' | Price: ' + fmtBDT(it.price));
+            msgLines.push((i + 1) + '. ' + it.category + ' | Code: ' + it.id + (it.origin ? ' | Origin: ' + it.origin : '') + ' | ' + it.purity + ' | GWT: ' + it.gwt + ', NWT: ' + it.nwt + ', DWT: ' + it.dwt + ' | Price: ' + fmtBDT(it.price));
           } else {
-            msgLines.push((i + 1) + '. ' + it.category + ' | Code: ' + it.id + ' | Origin: ' + it.origin + ' | ' + it.purity + ' | Weight: ' + it.weightGrams.toFixed(2) + 'g');
+            msgLines.push((i + 1) + '. ' + it.category + ' | Code: ' + it.id + (it.origin ? ' | Origin: ' + it.origin : '') + ' | ' + it.purity + ' | Weight: ' + it.weightGrams.toFixed(2) + 'g');
           }
         });
         window.__sjLastSavedMsg = msgLines.join('\n');
@@ -668,6 +700,7 @@ const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/1RQUVhcTBv3
         sel.value = 'all';
         state.origin = 'all';
       }
+      sel.style.display = origins.length ? '' : 'none';
       if (!sel.dataset.sjBound) {
         sel.addEventListener('change', e => { state.origin = e.target.value; renderAll(); });
         sel.dataset.sjBound = '1';
@@ -731,20 +764,33 @@ const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/1RQUVhcTBv3
         }
         return -1;
       };
-      const iCode = idx(['code', 'id', 'sku']);
-      const iMetal = idx(['metal', 'type']);
-      const iCat = idx(['category', 'cat', 'name']);
+      const iCode = idx(['productcode', 'code', 'id', 'sku']);
+      const iMetal = idx(['metaltype', 'metal', 'type']);
+      const iCat = idx(['category', 'cat', 'productname', 'name']);
       const iPur = idx(['purity', 'karat']);
       const iWt = idx(['weightgrams', 'weight', 'grams', 'gram']);
       const iGwt = idx(['gwt']);
       const iNwt = idx(['nwt']);
-      const iDwt = idx(['dwt']);
+      const iDwt = idx(['swtdwt', 'dwt', 'swt']);
       const iPrice = idx(['pricebdt', 'price']);
       const iOrigin = idx(['origin', 'country']);
       const iCert = idx(['certification', 'cert']);
-      const iImg = idx(['imagefile', 'image', 'photo']);
+      const iImg = idx(['imagefile', 'imageurl', 'image', 'photo']);
       const iFeat = idx(['featured']);
       const iStat = idx(['status']);
+
+      const cleanCat = (raw) => String(raw || '').trim()
+        .replace(/^(gold|diamond)\s+/i, '')
+        .split(/\s+/).filter(Boolean)
+        .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
+      const fmtUnit = (v, unit) => {
+        const s = String(v || '').trim();
+        if (!s) return '-';
+        if (/[a-z]/i.test(s)) return s;
+        const n = parseFloat(s.replace(/,/g, ''));
+        if (!Number.isFinite(n)) return s;
+        return parseFloat(n.toFixed(3)) + unit;
+      };
 
       const out = [];
       for (let r = 1; r < rows.length; r++) {
@@ -753,27 +799,27 @@ const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/1RQUVhcTBv3
         const code = val(iCode).toUpperCase();
         if (!code) continue;
         const status = (iStat >= 0 && val(iStat) ? val(iStat) : 'active').toLowerCase();
-        if (['inactive', 'hidden', 'draft', 'sold', 'no', 'off'].includes(status)) continue;
+        if (['out of stock', 'inactive', 'hidden', 'draft', 'sold', 'no', 'off'].includes(status)) continue;
 
-        const metalRaw = (iMetal >= 0 ? cols[iMetal] : '').toLowerCase();
+        const metalRaw = val(iMetal).toLowerCase();
         const isD = metalRaw.includes('diamond') || (!metalRaw && code.startsWith('D'));
-        const cat = (iCat >= 0 ? cols[iCat] : '').trim() || (isD ? 'Diamond Jewellery' : 'Gold Jewellery');
-        const purity = (iPur >= 0 ? cols[iPur] : '').trim() || (isD ? '18K' : '22K');
-        const origin = (iOrigin >= 0 ? cols[iOrigin] : '').trim() || 'Bangladesh';
-        const img = iImg >= 0 ? (cols[iImg] || '').trim() : '';
-        const feat = iFeat >= 0 && ['yes', 'true', '1', 'featured'].includes((cols[iFeat] || '').toLowerCase());
+        const cat = cleanCat(val(iCat)) || (isD ? 'Diamond Jewellery' : 'Gold Jewellery');
+        const purity = val(iPur) || (isD ? '18K' : '22K');
+        const origin = val(iOrigin);
+        const img = val(iImg);
+        const feat = iFeat >= 0 && ['yes', 'true', '1', 'featured'].includes(val(iFeat).toLowerCase());
 
         if (isD) {
-          const priceNum = parseFloat(String(iPrice >= 0 ? cols[iPrice] : '0').replace(/[^0-9.]/g, '')) || 0;
-          const cert = (iCert >= 0 ? cols[iCert] : '').trim() || 'Hallmarked 18K · Certified Natural Diamond';
+          const priceNum = Math.round(parseFloat(val(iPrice).replace(/[^0-9.]/g, '')) || 0);
+          const cert = val(iCert) || 'Hallmarked 18K · Certified Natural Diamond';
           out.push({
             id: code,
             metal: 'diamond',
             category: cat,
             purity,
-            gwt: (iGwt >= 0 ? cols[iGwt] : '').trim() || '-',
-            nwt: (iNwt >= 0 ? cols[iNwt] : '').trim() || '-',
-            dwt: (iDwt >= 0 ? cols[iDwt] : '').trim() || '-',
+            gwt: fmtUnit(val(iGwt), 'g'),
+            nwt: fmtUnit(val(iNwt), 'g'),
+            dwt: fmtUnit(val(iDwt), ' ct'),
             price: priceNum,
             origin,
             cert,
@@ -781,13 +827,15 @@ const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/1RQUVhcTBv3
             featured: feat
           });
         } else {
-          const wtNum = parseFloat(String(iWt >= 0 ? cols[iWt] : '0').replace(/[^0-9.]/g, '')) || 0;
+          // For Gold, prefer explicit Weight (Grams), otherwise NWT from shop export
+          const wtRaw = val(iWt) || val(iNwt);
+          const wtNum = parseFloat(wtRaw.replace(/[^0-9.]/g, '')) || 0;
           out.push({
             id: code,
             metal: 'gold',
             category: cat,
             purity,
-            weightGrams: wtNum,
+            weightGrams: parseFloat(wtNum.toFixed(3)),
             origin,
             image: img,
             featured: feat
@@ -819,7 +867,7 @@ const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/1RQUVhcTBv3
           }
         }
       } catch (e) {
-        console.warn('Could not load live Google Sheet CSV, showing built-in items.', e);
+        if (location.protocol !== 'file:') console.warn('Live Google Sheet refresh skipped; showing bundled 2,093 stock items.', e);
       }
     }
 
@@ -832,6 +880,149 @@ const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/1RQUVhcTBv3
         if (img.nextElementSibling) img.nextElementSibling.classList.add('is-visible');
       }
     }, true);
+
+
+    // Live per-gram rate inputs (recalculates all Gold items immediately)
+    [['sjRate22', '22K'], ['sjRate21', '21K'], ['sjRate18', '18K']].forEach(([elId, pur]) => {
+      const inp = document.getElementById(elId);
+      if (!inp) return;
+      inp.addEventListener('input', () => {
+        const val = parseFloat(inp.value);
+        GOLD_RATES_PER_GRAM[pur] = Number.isFinite(val) && val >= 0 ? val : 0;
+        renderAll();
+      });
+      inp.addEventListener('change', saveLiveRates);
+    });
+
+    // Live Gold Price Auto-Sync Bridge (reads #gpriceModal .gprice-widget-wrap)
+    const GRAMS_PER_VORI = 11.664;
+    const RATE_STORE_KEY = 'sj_live_gold_rates_v1';
+
+    try {
+      const cachedRates = JSON.parse(localStorage.getItem(RATE_STORE_KEY) || 'null');
+      if (cachedRates && typeof cachedRates === 'object') {
+        ['22K', '21K', '18K'].forEach(k => {
+          const v = parseFloat(cachedRates[k]);
+          if (Number.isFinite(v) && v > 0) GOLD_RATES_PER_GRAM[k] = Math.round(v);
+        });
+      }
+    } catch (_) {}
+
+    function reflectRateInputs() {
+      const map = { sjRate22: '22K', sjRate21: '21K', sjRate18: '18K' };
+      Object.keys(map).forEach(elId => {
+        const el = document.getElementById(elId);
+        if (el) el.value = Math.round(GOLD_RATES_PER_GRAM[map[elId]] || 0);
+      });
+    }
+    reflectRateInputs();
+
+    function saveLiveRates() {
+      try { localStorage.setItem(RATE_STORE_KEY, JSON.stringify(GOLD_RATES_PER_GRAM)); } catch (_) {}
+    }
+
+    function setColSyncStatus(mode, msg) {
+      const dot = document.getElementById('sjColSyncDot');
+      const txt = document.getElementById('sjColSyncText');
+      if (dot) dot.className = 'sj-sync-dot' + (mode === 'synced' ? ' synced' : '');
+      if (txt) txt.textContent = msg;
+    }
+
+    function bnToEnDigits(str) {
+      const map = { '০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9' };
+      return String(str || '').replace(/[০-৯]/g, d => map[d]);
+    }
+
+    function collectWidgetText(root) {
+      if (!root) return '';
+      let txt = root.innerText || root.textContent || '';
+      root.querySelectorAll('iframe').forEach(ifr => {
+        try {
+          const doc = ifr.contentDocument || (ifr.contentWindow && ifr.contentWindow.document);
+          if (doc && doc.body) txt += ' ' + (doc.body.innerText || doc.body.textContent || '');
+        } catch (_) {}
+      });
+      return bnToEnDigits(txt);
+    }
+
+    function parseLivePerGramRates(text) {
+      const found = {};
+      const patterns = [
+        { key: '22K', re: /(?:22\s*K(?:arat)?|২২\s*ক্যারেট)[^0-9]{0,40}([0-9][0-9,]{3,7}(?:\.[0-9]{1,2})?)/gi },
+        { key: '21K', re: /(?:21\s*K(?:arat)?|২১\s*ক্যারেট)[^0-9]{0,40}([0-9][0-9,]{3,7}(?:\.[0-9]{1,2})?)/gi },
+        { key: '18K', re: /(?:18\s*K(?:arat)?|১৮\s*ক্যারেট)[^0-9]{0,40}([0-9][0-9,]{3,7}(?:\.[0-9]{1,2})?)/gi }
+      ];
+      patterns.forEach(({ key, re }) => {
+        let m;
+        while ((m = re.exec(text)) !== null) {
+          const val = parseFloat(m[1].replace(/,/g, ''));
+          if (!Number.isFinite(val)) continue;
+          const ctx = text.slice(Math.max(0, m.index - 20), Math.min(text.length, m.index + m[0].length + 25)).toLowerCase();
+          if (val >= 50000 && val <= 600000) {
+            if (!found[key] || ctx.includes('vori') || ctx.includes('bhori') || ctx.includes('ভরি')) {
+              found[key] = Math.round(val / GRAMS_PER_VORI);
+            }
+          } else if (val >= 4000 && val < 45000) {
+            if (!found[key] || ctx.includes('gram') || ctx.includes('/g') || ctx.includes('গ্রাম')) {
+              found[key] = Math.round(val);
+            }
+          }
+        }
+      });
+      return found;
+    }
+
+    function syncGoldPricesFromLivePopup(manualTrigger) {
+      const wrap = document.querySelector('#gpriceModal .gprice-widget-wrap');
+      if (!wrap) {
+        setColSyncStatus('manual', 'Live popup unavailable — using default/edited rates');
+        return false;
+      }
+      const parsed = parseLivePerGramRates(collectWidgetText(wrap));
+      const keys = Object.keys(parsed);
+      if (keys.length > 0) {
+        let changed = false;
+        keys.forEach(k => {
+          if (GOLD_RATES_PER_GRAM[k] !== parsed[k]) {
+            GOLD_RATES_PER_GRAM[k] = parsed[k];
+            changed = true;
+          }
+        });
+        reflectRateInputs();
+        saveLiveRates();
+        if (changed || manualTrigger) renderAll();
+        setColSyncStatus('synced', `Auto-synced from Live Gold Price (${keys.join(', ')}) · +8% making`);
+        return true;
+      }
+      if (wrap.querySelector('iframe')) {
+        setColSyncStatus('manual', 'Live widget loaded in external frame — tap Open Live Popup to verify or edit rates');
+      } else {
+        setColSyncStatus('manual', 'Waiting for Live Gold Price widget — using default rates (+8% making)');
+      }
+      return false;
+    }
+
+    const syncBtn = document.getElementById('sjColSyncBtn');
+    if (syncBtn) syncBtn.addEventListener('click', () => syncGoldPricesFromLivePopup(true));
+    const openLiveBtn = document.getElementById('sjColOpenLiveBtn');
+    if (openLiveBtn) {
+      openLiveBtn.addEventListener('click', () => {
+        const gBtn = document.getElementById('gpriceOpenBtn');
+        if (gBtn) {
+          gBtn.click();
+          setTimeout(() => syncGoldPricesFromLivePopup(false), 1200);
+          setTimeout(() => syncGoldPricesFromLivePopup(false), 3000);
+        }
+      });
+    }
+
+    const gpWrap = document.querySelector('#gpriceModal .gprice-widget-wrap');
+    if (gpWrap && window.MutationObserver) {
+      const obs = new MutationObserver(() => syncGoldPricesFromLivePopup(false));
+      obs.observe(gpWrap, { childList: true, subtree: true, characterData: true });
+    }
+    setTimeout(() => syncGoldPricesFromLivePopup(false), 1000);
+    setTimeout(() => syncGoldPricesFromLivePopup(false), 2800);
 
     loadGoogleSheetProducts();
   })();
