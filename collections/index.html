@@ -122,11 +122,21 @@
         <select id="sjOrigin" class="sj-f-select" aria-label="Filter by origin country">
           <option value="all">All Origins</option>
         </select>
-        <select id="sjPriceRange" class="sj-f-select" aria-label="Diamond price range">
-          <option value="all">Diamond Budget</option>
+        <select id="sjGramRange" class="sj-f-select" aria-label="Gold weight range in grams">
+          <option value="all">Gram Range</option>
+          <option value="under5">Under 5g</option>
+          <option value="5to10">5g – 10g</option>
+          <option value="10to20">10g – 20g</option>
+          <option value="20to30">20g – 30g</option>
+          <option value="over30">30g+</option>
+        </select>
+        <select id="sjPriceRange" class="sj-f-select" aria-label="Price range">
+          <option value="all">Price Range</option>
           <option value="under50">Under ৳50k</option>
-          <option value="50to150">৳50k – ৳1.5L</option>
-          <option value="over150">৳1.5L+</option>
+          <option value="50to100">৳50k – ৳1L</option>
+          <option value="100to200">৳1L – ৳2L</option>
+          <option value="200to500">৳2L – ৳5L</option>
+          <option value="over500">৳5L+</option>
         </select>
         <select id="sjSort" class="sj-f-select" aria-label="Sort products">
           <option value="featured">Sort: Featured</option>
@@ -330,6 +340,7 @@
       purity: 'all',
       origin: 'all',
       priceRange: 'all',
+      gramRange: 'all',
       search: '',
       sort: 'featured',
       shownGold: PAGE_SIZE_PER_SECTION,
@@ -377,10 +388,21 @@
         if (state.category !== 'all' && item.category !== state.category) return false;
         if (state.purity !== 'all' && item.purity !== state.purity) return false;
         if (state.origin !== 'all' && item.origin !== state.origin) return false;
-        if (state.priceRange !== 'all' && item.metal === 'diamond') {
-          if (state.priceRange === 'under50' && item.price >= 50000) return false;
-          if (state.priceRange === '50to150' && (item.price < 50000 || item.price > 150000)) return false;
-          if (state.priceRange === 'over150' && item.price <= 150000) return false;
+        if (state.gramRange !== 'all' && item.metal === 'gold') {
+          const w = item.weightGrams || 0;
+          if (state.gramRange === 'under5' && w >= 5) return false;
+          if (state.gramRange === '5to10' && (w < 5 || w > 10)) return false;
+          if (state.gramRange === '10to20' && (w <= 10 || w > 20)) return false;
+          if (state.gramRange === '20to30' && (w <= 20 || w > 30)) return false;
+          if (state.gramRange === 'over30' && w <= 30) return false;
+        }
+        if (state.priceRange !== 'all') {
+          const p = item.metal === 'diamond' ? (item.price || 0) : calcGoldPricing(item).total;
+          if (state.priceRange === 'under50' && p >= 50000) return false;
+          if (state.priceRange === '50to100' && (p < 50000 || p > 100000)) return false;
+          if (state.priceRange === '100to200' && (p <= 100000 || p > 200000)) return false;
+          if (state.priceRange === '200to500' && (p <= 200000 || p > 500000)) return false;
+          if (state.priceRange === 'over500' && p <= 500000) return false;
         }
         if (q && !(item.id.toLowerCase().includes(q) || item.category.toLowerCase().includes(q) || (item.origin || '').toLowerCase().includes(q))) return false;
         return true;
@@ -684,6 +706,14 @@
     document.getElementById('sjSearch').addEventListener('input', e => { state.search = e.target.value; renderAll(); });
     document.getElementById('sjPurity').addEventListener('change', e => { state.purity = e.target.value; renderAll(); });
     document.getElementById('sjSort').addEventListener('change', e => { state.sort = e.target.value; renderAll(); });
+    const gramSel = document.getElementById('sjGramRange');
+    if (gramSel) {
+      gramSel.addEventListener('change', e => {
+        state.gramRange = e.target.value;
+        state.shownGold = PAGE_SIZE_PER_SECTION;
+        renderAll();
+      });
+    }
     document.getElementById('sjPriceRange').addEventListener('change', e => { state.priceRange = e.target.value; renderAll(); });
     document.getElementById('sjOpenSavedBtn').addEventListener('click', openSavedModal);
     document.getElementById('sjSavedClose').addEventListener('click', () => {
@@ -999,23 +1029,37 @@
     }
 
     function collectWidgetText(root) {
-      if (!root) return '';
-      let txt = root.innerText || root.textContent || '';
-      root.querySelectorAll('iframe').forEach(ifr => {
+      let out = '';
+      if (!root) return out;
+      if (root.innerText) out += '\n' + root.innerText;
+      else if (root.textContent) out += '\n' + root.textContent;
+      const all = root.querySelectorAll ? root.querySelectorAll('*') : [];
+      all.forEach(el => {
+        if (el.shadowRoot) {
+          out += '\n' + (el.shadowRoot.textContent || '');
+          const inner = el.shadowRoot.querySelectorAll ? el.shadowRoot.querySelectorAll('*') : [];
+          inner.forEach(sub => {
+            if (sub.shadowRoot && sub.shadowRoot.textContent) out += '\n' + sub.shadowRoot.textContent;
+          });
+        }
+      });
+      const iframes = root.querySelectorAll ? root.querySelectorAll('iframe') : [];
+      iframes.forEach(ifr => {
         try {
           const doc = ifr.contentDocument || (ifr.contentWindow && ifr.contentWindow.document);
-          if (doc && doc.body) txt += ' ' + (doc.body.innerText || doc.body.textContent || '');
+          if (doc && doc.body) out += '\n' + (doc.body.innerText || doc.body.textContent || '');
         } catch (_) {}
       });
-      return bnToEnDigits(txt);
+      return bnToEnDigits(out);
     }
 
-    function parseLivePerGramRates(text) {
+    function parseLivePerGramRates(rawText) {
+      const text = String(rawText || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ');
       const found = {};
       const patterns = [
-        { key: '22K', re: /(?:22\s*K(?:arat)?|২২\s*ক্যারেট)[^0-9]{0,40}([0-9][0-9,]{3,7}(?:\.[0-9]{1,2})?)/gi },
-        { key: '21K', re: /(?:21\s*K(?:arat)?|২১\s*ক্যারেট)[^0-9]{0,40}([0-9][0-9,]{3,7}(?:\.[0-9]{1,2})?)/gi },
-        { key: '18K', re: /(?:18\s*K(?:arat)?|১৮\s*ক্যারেট)[^0-9]{0,40}([0-9][0-9,]{3,7}(?:\.[0-9]{1,2})?)/gi }
+        { key: '22K', re: /(?:22|২২)\s*(?:K(?:arat)?|ক্যারেট)[^0-9]{0,40}([0-9][0-9,]{3,7}(?:\.[0-9]{1,2})?)/gi },
+        { key: '21K', re: /(?:21|২১)\s*(?:K(?:arat)?|ক্যারেট)[^0-9]{0,40}([0-9][0-9,]{3,7}(?:\.[0-9]{1,2})?)/gi },
+        { key: '18K', re: /(?:18|১৮)\s*(?:K(?:arat)?|ক্যারেট)[^0-9]{0,40}([0-9][0-9,]{3,7}(?:\.[0-9]{1,2})?)/gi }
       ];
       patterns.forEach(({ key, re }) => {
         let m;
@@ -1098,6 +1142,7 @@
     });
     setTimeout(() => syncGoldPricesFromLivePopup(false), 900);
     setTimeout(() => syncGoldPricesFromLivePopup(false), 2600);
+    setTimeout(() => syncGoldPricesFromLivePopup(false), 4500);
 
     loadGoogleSheetProducts();
   })();
