@@ -355,6 +355,10 @@
       <div class="sj-prod-cat">Your Wishlist</div>
       <h2 class="sj-qv-title" style="margin-bottom:4px;">Saved Designs</h2>
       <div class="sj-saved-list" id="sjSavedList"></div>
+      <div id="sjSavedTotalWrap" style="display:none; justify-content:space-between; align-items:center; padding:8px 12px; border-radius:10px; background:rgba(212,175,55,0.1); border:1px solid rgba(212,175,55,0.28); margin:0 0 10px; font-size:12.5px; font-weight:700; color:var(--gold-100);">
+        <span>Total Estimated Price</span>
+        <span id="sjSavedTotal">৳ 0</span>
+      </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <a id="sjSavedWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="sj-btn-gold-link" style="flex:1; padding:9px 14px; font-size:12px;">Send All to WhatsApp</a>
         <button type="button" id="sjSavedCopyBtn" class="sj-btn-outline-link" style="padding:9px 12px; font-size:12px;">Copy List</button>
@@ -363,7 +367,6 @@
       </div>
     </div>
   </div>
-
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <!-- বাটন -->
 <button type="button" id="gpriceOpenBtn" class="gprice-open-btn">
@@ -948,20 +951,35 @@
       const list = document.getElementById('sjSavedList');
       const items = savedIds.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
       const waBtn = document.getElementById('sjSavedWaBtn');
+      const totalWrap = document.getElementById('sjSavedTotalWrap');
+      const totalEl = document.getElementById('sjSavedTotal');
       if (!items.length) {
         list.innerHTML = '<div style="text-align:center;color:var(--text-muted);padding:18px;font-size:12px;">No saved designs yet. Tap the heart icon on any card to save.</div>';
+        if (totalWrap) totalWrap.style.display = 'none';
+        if (totalEl) totalEl.textContent = '৳ 0';
+        window.__sjLastSavedMsg = '';
         waBtn.style.pointerEvents = 'none';
         waBtn.style.opacity = '0.45';
       } else {
-        list.innerHTML = items.map(it => {
+        let total = 0;
+        const rows = items.map(it => {
+          const price = it.metal === 'diamond' ? (it.price || 0) : calcGoldPricing(it).total;
+          total += price;
           const sub = it.metal === 'diamond'
-            ? `${it.id} · ${it.purity} · ${fmtBDT(it.price)}`
+            ? `${it.id} · ${it.purity} · DWT: ${it.dwt}`
             : `${it.id} · ${it.purity} · ${it.weightGrams.toFixed(2)}g (${gramsToVarp(it.weightGrams)})`;
-          return `<div class="sj-saved-row">
-            <div><strong>${escHtml(it.category)}</strong><small>${escHtml(sub)}</small></div>
-            <button type="button" class="sj-rm-saved" data-rm="${it.id}" aria-label="Remove">×</button>
-          </div>`;
-        }).join('');
+          const priceColor = it.metal === 'diamond' ? '#dbeafe' : 'var(--gold-100)';
+          return { it, price, html: `<div class="sj-saved-row">
+            <div style="flex:1;min-width:0;"><strong>${escHtml(it.category)}</strong><small>${escHtml(sub)}</small></div>
+            <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+              <span style="font-weight:700;font-size:12px;color:${priceColor};white-space:nowrap;">${escHtml(fmtBDT(price))}</span>
+              <button type="button" class="sj-rm-saved" data-rm="${it.id}" aria-label="Remove">×</button>
+            </div>
+          </div>` };
+        });
+        list.innerHTML = rows.map(r => r.html).join('');
+        if (totalEl) totalEl.textContent = fmtBDT(total);
+        if (totalWrap) totalWrap.style.display = 'flex';
         list.querySelectorAll('[data-rm]').forEach(b => {
           b.addEventListener('click', () => {
             savedIds = savedIds.filter(x => x !== b.dataset.rm);
@@ -972,13 +990,15 @@
           });
         });
         const msgLines = ['Assalamu Alaikum Sultan Jewellers, I saved these ' + items.length + ' designs:'];
-        items.forEach((it, i) => {
+        rows.forEach(({ it, price }, i) => {
           if (it.metal === 'diamond') {
-            msgLines.push((i + 1) + '. ' + it.category + ' | Code: ' + it.id + (it.origin ? ' | Origin: ' + it.origin : '') + ' | ' + it.purity + ' | GWT: ' + it.gwt + ', NWT: ' + it.nwt + ', DWT: ' + it.dwt + ' | Price: ' + fmtBDT(it.price));
+            msgLines.push((i + 1) + '. ' + it.category + ' | Code: ' + it.id + (it.origin ? ' | Origin: ' + it.origin : '') + ' | ' + it.purity + ' | GWT: ' + it.gwt + ', NWT: ' + it.nwt + ', DWT: ' + it.dwt + ' | Price: ' + fmtBDT(price));
           } else {
-            msgLines.push((i + 1) + '. ' + it.category + ' | Code: ' + it.id + (it.origin ? ' | Origin: ' + it.origin : '') + ' | ' + it.purity + ' | Weight: ' + it.weightGrams.toFixed(2) + 'g');
+            msgLines.push((i + 1) + '. ' + it.category + ' | Code: ' + it.id + (it.origin ? ' | Origin: ' + it.origin : '') + ' | ' + it.purity + ' | Weight: ' + it.weightGrams.toFixed(2) + 'g | Est. Price (Incl. 8% Making): ' + fmtBDT(price));
           }
         });
+        msgLines.push('');
+        msgLines.push('Total Estimated: ' + fmtBDT(total));
         window.__sjLastSavedMsg = msgLines.join('\n');
         // Use api.whatsapp.com/send so long multi-line messages never truncate on mobile/desktop!
         waBtn.href = 'https://api.whatsapp.com/send?phone=8801806969544&text=' + encodeURIComponent(window.__sjLastSavedMsg);
