@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <title>Gold &amp; Diamond Collections | Sultan Jewellers</title>
+  <title>Gold &amp; Diamond Jewellery Collections | Sultan Jewellers Mirpur 10, Dhaka</title>
   <meta name="description" content="Explore certified 22K &amp; 21K Gold and 18K Natural Diamond jewellery collections at Sultan Jewellers, FS Square Shopping Mall, Mirpur 10, Dhaka. Filter by category, purity, origin, and budget with direct WhatsApp inquiry &amp; ordering." />
   <meta name="keywords" content="Sultan Jewellers Collections, Gold Jewellery Dhaka, Diamond Jewellery Mirpur 10, 22K Gold Necklace Bangladesh, Gold Churi, Gold Ring, Diamond Nosepin, Diamond Ring Price BD, BAJUS Jewellers Dhaka, সুলতান জুয়েলার্স কালেকশন, সোনার গহনা, ডায়মন্ড গহনা" />
   <link rel="canonical" href="https://sultanjewellers.github.io/collections/" />
@@ -78,6 +78,54 @@
     ]
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How is the Gold price calculated on Sultan Jewellers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Gold prices are calculated live using today's per-gram rate for the item's purity (22K, 21K, or 18K) multiplied by the net weight in grams, plus the standard 8% making charge."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are Diamond jewellery pieces certified?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Diamond pieces are crafted in hallmarked 18K gold with certified natural diamonds and display fixed BDT pricing along with GWT, NWT, and DWT specifications."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where is the Sultan Jewellers showroom located?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Shop #102-104, FS Square Shopping Mall (Ground Floor), Mirpur 10, Dhaka 1216. Hotline: +8801806-969544 and +8801806-969545. BAJUS Member ID: 01611."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can I check availability or place an order?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tap Order Now on any design to open a pre-filled WhatsApp inquiry with the exact product code, weight, and estimated price. You can also save multiple items in your Wishlist and send them all together."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I share a specific category or saved wishlist?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Selecting a category updates the URL hash automatically so you can share that exact category link. Inside Saved Designs, tap Share Link to generate a single link containing all your saved designs."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body id="top">
   <header class="topbar">
@@ -111,46 +159,71 @@
 
     <!-- Filter Toolbar -->
     <div class="sj-filter-bar">
-      <div class="sj-filter-top">
-        <input type="search" id="sjSearch" class="sj-f-input" placeholder="Search category or code (e.g. Necklace, CHU000441, DNOS000361)..." />
-        <select id="sjPurity" class="sj-f-select" aria-label="Filter by purity">
-          <option value="all">All Purities</option>
-          <option value="22K">22K Gold</option>
-          <option value="21K">21K Gold</option>
-          <option value="18K">18K Gold / Diamond</option>
-        </select>
-        <select id="sjOrigin" class="sj-f-select" aria-label="Filter by origin country">
-          <option value="all">All Origins</option>
-        </select>
-        <select id="sjGramRange" class="sj-f-select" aria-label="Gold weight range in grams">
-          <option value="all">Gram Range</option>
-          <option value="under5">Under 5g</option>
-          <option value="5to10">5g – 10g</option>
-          <option value="10to20">10g – 20g</option>
-          <option value="20to30">20g – 30g</option>
-          <option value="over30">30g+</option>
-        </select>
-        <select id="sjPriceRange" class="sj-f-select" aria-label="Price range">
-          <option value="all">Price Range</option>
-          <option value="under50">Under ৳50k</option>
-          <option value="50to100">৳50k – ৳1L</option>
-          <option value="100to200">৳1L – ৳2L</option>
-          <option value="200to500">৳2L – ৳5L</option>
-          <option value="over500">৳5L+</option>
-        </select>
-        <select id="sjSort" class="sj-f-select" aria-label="Sort products">
-          <option value="featured">Sort: Featured</option>
-          <option value="price_asc">Price: Low → High</option>
-          <option value="price_desc">Price: High → Low</option>
-          <option value="code">Sort: Code (A–Z)</option>
-          <option value="category">Sort: Category (A–Z)</option>
-        </select>
+      <div class="sj-filter-row">
+        <input type="search" id="sjSearch" class="sj-f-input" placeholder="Search category or code (e.g. Necklace, CHU000441)..." />
+        <button type="button" class="sj-filter-toggle-btn" id="sjFilterToggleBtn" aria-expanded="false" aria-controls="sjFilterPanel">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+          <span>Filter</span>
+          <span class="sj-filter-badge" id="sjFilterBadge" hidden>0</span>
+        </button>
         <button type="button" class="sj-save-bar-btn" id="sjOpenSavedBtn" aria-label="Open saved designs">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
           Saved (<span id="sjSavedCount">0</span>)
         </button>
       </div>
-      <div class="sj-cat-chips" id="sjCatChips"></div>
+      <div class="sj-filter-panel" id="sjFilterPanel" hidden>
+        <div class="sj-filter-grid">
+          <select id="sjPurity" class="sj-f-select" aria-label="Filter by purity">
+            <option value="all">All Purities</option>
+            <option value="22K">22K Gold</option>
+            <option value="21K">21K Gold</option>
+            <option value="18K">18K Gold / Diamond</option>
+          </select>
+          <select id="sjOrigin" class="sj-f-select" aria-label="Filter by origin country">
+            <option value="all">All Origins</option>
+          </select>
+          <select id="sjGramRange" class="sj-f-select" aria-label="Gold weight range in grams">
+            <option value="all">Gram Range</option>
+            <option value="under5">Under 5g</option>
+            <option value="5to10">5g – 10g</option>
+            <option value="10to20">10g – 20g</option>
+            <option value="20to30">20g – 30g</option>
+            <option value="over30">30g+</option>
+          </select>
+          <select id="sjPriceRange" class="sj-f-select" aria-label="Price range">
+            <option value="all">Price Range</option>
+            <option value="under50">Under ৳50k</option>
+            <option value="50to100">৳50k – ৳1L</option>
+            <option value="100to200">৳1L – ৳2L</option>
+            <option value="200to500">৳2L – ৳5L</option>
+            <option value="over500">৳5L+</option>
+          </select>
+          <select id="sjSort" class="sj-f-select" aria-label="Sort products">
+            <option value="featured">Sort: Featured</option>
+            <option value="photos">Sort: Photos First</option>
+            <option value="price_asc">Price: Low → High</option>
+            <option value="price_desc">Price: High → Low</option>
+            <option value="code">Sort: Code (A–Z)</option>
+            <option value="category">Sort: Category (A–Z)</option>
+          </select>
+          <button type="button" class="sj-filter-clear-btn" id="sjFilterClearBtn">Clear All</button>
+        </div>
+        <div class="sj-manual-ranges" aria-label="Custom gram and price range">
+          <div class="sj-mrange-group">
+            <span class="sj-mrange-lbl">Gram (g)</span>
+            <input type="number" id="sjGramMin" class="sj-mrange-inp" placeholder="Min g" min="0" step="0.1" inputmode="decimal" aria-label="Minimum weight in grams">
+            <span class="sj-mrange-sep">–</span>
+            <input type="number" id="sjGramMax" class="sj-mrange-inp" placeholder="Max g" min="0" step="0.1" inputmode="decimal" aria-label="Maximum weight in grams">
+          </div>
+          <div class="sj-mrange-group">
+            <span class="sj-mrange-lbl">Price (৳)</span>
+            <input type="number" id="sjPriceMin" class="sj-mrange-inp" placeholder="Min ৳" min="0" step="1000" inputmode="numeric" aria-label="Minimum price in BDT">
+            <span class="sj-mrange-sep">–</span>
+            <input type="number" id="sjPriceMax" class="sj-mrange-inp" placeholder="Max ৳" min="0" step="1000" inputmode="numeric" aria-label="Maximum price in BDT">
+          </div>
+        </div>
+        <div class="sj-cat-chips" id="sjCatChips"></div>
+      </div>
     </div>
 
     <div class="sj-result-meta">
@@ -182,7 +255,52 @@
       </div>
     </div>
 
-    <div id="sjSectionsHost"></div>
+    <div id="sjRecentStrip" class="sj-recent-strip" hidden>
+      <div class="sj-recent-head">
+        <span class="sj-recent-title">Recently Viewed</span>
+        <button type="button" id="sjRecentClearBtn" class="sj-recent-clear">Clear</button>
+      </div>
+      <div id="sjRecentList" class="sj-recent-list"></div>
+    </div>
+
+    <div id="sjSectionsHost">
+      <div class="sj-skel-grid" aria-hidden="true">
+        <div class="sj-skel-card"><div class="sj-skel-thumb"></div><div class="sj-skel-line w60"></div><div class="sj-skel-line w85"></div><div class="sj-skel-line w45"></div></div>
+        <div class="sj-skel-card"><div class="sj-skel-thumb"></div><div class="sj-skel-line w60"></div><div class="sj-skel-line w85"></div><div class="sj-skel-line w45"></div></div>
+        <div class="sj-skel-card"><div class="sj-skel-thumb"></div><div class="sj-skel-line w60"></div><div class="sj-skel-line w85"></div><div class="sj-skel-line w45"></div></div>
+        <div class="sj-skel-card"><div class="sj-skel-thumb"></div><div class="sj-skel-line w60"></div><div class="sj-skel-line w85"></div><div class="sj-skel-line w45"></div></div>
+        <div class="sj-skel-card"><div class="sj-skel-thumb"></div><div class="sj-skel-line w60"></div><div class="sj-skel-line w85"></div><div class="sj-skel-line w45"></div></div>
+        <div class="sj-skel-card"><div class="sj-skel-thumb"></div><div class="sj-skel-line w60"></div><div class="sj-skel-line w85"></div><div class="sj-skel-line w45"></div></div>
+        <div class="sj-skel-card"><div class="sj-skel-thumb"></div><div class="sj-skel-line w60"></div><div class="sj-skel-line w85"></div><div class="sj-skel-line w45"></div></div>
+        <div class="sj-skel-card"><div class="sj-skel-thumb"></div><div class="sj-skel-line w60"></div><div class="sj-skel-line w85"></div><div class="sj-skel-line w45"></div></div>
+      </div>
+    </div>
+    <section class="sj-faq-sec" aria-label="Frequently Asked Questions">
+      <div class="sj-faq-eyebrow">Quick Answers</div>
+      <h2 class="sj-faq-h2">Frequently Asked Questions</h2>
+      <div class="sj-faq-list">
+        <details class="sj-faq-item">
+          <summary>How is the Gold price calculated?</summary>
+          <p>Gold prices update live using today's per-gram rate for the item's purity (22K, 21K, or 18K) multiplied by net weight in grams, plus the standard 8% making charge.</p>
+        </details>
+        <details class="sj-faq-item">
+          <summary>Are Diamond jewellery pieces certified?</summary>
+          <p>Yes. Every diamond piece is crafted in hallmarked 18K gold with certified natural diamonds and lists fixed BDT pricing along with GWT, NWT, and DWT details.</p>
+        </details>
+        <details class="sj-faq-item">
+          <summary>Where is the Sultan Jewellers showroom located?</summary>
+          <p>Shop #102-104, FS Square Shopping Mall (Ground Floor), Mirpur 10, Dhaka 1216. Hotline: +8801806-969544 / +8801806-969545. BAJUS Member ID: 01611.</p>
+        </details>
+        <details class="sj-faq-item">
+          <summary>How can I check availability or order a design?</summary>
+          <p>Tap Order Now on any design to send a pre-filled WhatsApp message with the product code, weight, and estimated price. You can also send multiple saved designs at once from your Wishlist.</p>
+        </details>
+        <details class="sj-faq-item">
+          <summary>Can I share a specific category or my saved Wishlist?</summary>
+          <p>Yes. Selecting a category updates the page link automatically so you can share it directly. Inside Saved Designs, tap Share Link to copy a single link showing all your saved items together.</p>
+        </details>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -205,9 +323,24 @@
           Hallmarked 18K · Certified Natural Diamond
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
-          <a id="sjQvWa" href="#" target="_blank" rel="noopener noreferrer" class="sj-btn-gold-link" style="flex:1; padding:9px 14px; font-size:12px;">Ask Price</a>
+          <a id="sjQvWa" href="#" target="_blank" rel="noopener noreferrer" class="sj-btn-gold-link" style="flex:1; padding:9px 14px; font-size:12px;">Order Now</a>
           <button type="button" id="sjQvCopyLink" class="sj-btn-outline-link" style="padding:9px 12px; font-size:12px;">Copy Link</button>
+          <button type="button" id="sjQvQrBtn" class="sj-btn-outline-link" style="padding:9px 12px; font-size:12px;">QR Code</button>
+          <button type="button" id="sjQvCardBtn" class="sj-btn-outline-link" style="padding:9px 12px; font-size:12px;">Share Card</button>
           <a href="../gold-calculator/" class="sj-btn-outline-link" style="padding:9px 12px; font-size:12px;">Calculator</a>
+        </div>
+        <div id="sjQvQrBox" class="sj-qv-qr-box" hidden>
+          <div class="sj-qv-qr-card">
+            <img id="sjQvQrImg" src="" alt="Product QR Code" width="128" height="128" loading="lazy">
+          </div>
+          <div class="sj-qv-qr-info">
+            <div class="sj-qv-qr-label">Scan for details &amp; live price</div>
+            <div class="sj-qv-qr-code" id="sjQvQrCodeText"></div>
+            <div class="sj-qv-qr-actions">
+              <a id="sjQvQrDownload" href="#" download="sultan-jewellers-qr.png" target="_blank" rel="noopener noreferrer" class="sj-btn-gold-link" style="padding:6px 11px; font-size:11px;">Download QR</a>
+              <button type="button" id="sjQvQrHide" class="sj-btn-outline-link" style="padding:6px 10px; font-size:11px;">Hide</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -224,6 +357,7 @@
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <a id="sjSavedWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="sj-btn-gold-link" style="flex:1; padding:9px 14px; font-size:12px;">Send All to WhatsApp</a>
         <button type="button" id="sjSavedCopyBtn" class="sj-btn-outline-link" style="padding:9px 12px; font-size:12px;">Copy List</button>
+        <button type="button" id="sjSavedShareBtn" class="sj-btn-outline-link" style="padding:9px 12px; font-size:12px;">Share Link</button>
         <button type="button" id="sjSavedClearBtn" class="sj-btn-outline-link" style="padding:9px 12px; font-size:12px;">Clear</button>
       </div>
     </div>
@@ -334,6 +468,146 @@
       try { localStorage.setItem(SAVED_KEY, JSON.stringify(savedIds)); } catch (e) {}
     }
 
+    const photoLoadedSet = new Set();
+    const photoExactFileMap = new Map();
+    let photoResortTimer = null;
+    const GH_PHOTOS_CACHE_KEY = 'sj_gh_photos_v1';
+    function registerPhotoFilename(filename) {
+      if (!filename || typeof filename !== 'string') return false;
+      const m = filename.match(/^([^/]+)\.(webp|jpg|jpeg|png)$/i);
+      if (!m) return false;
+      const code = m[1].trim().toUpperCase();
+      if (!code) return false;
+      const prev = photoExactFileMap.get(code);
+      // Prefer .webp if multiple extensions exist for same code
+      if (!prev || /\.webp$/i.test(filename)) {
+        photoExactFileMap.set(code, filename);
+      }
+      if (!photoLoadedSet.has(code)) {
+        photoLoadedSet.add(code);
+        return true;
+      }
+      return false;
+    }
+    try {
+      const cached = JSON.parse(localStorage.getItem(GH_PHOTOS_CACHE_KEY) || 'null');
+      if (cached && Array.isArray(cached.files)) {
+        cached.files.forEach(registerPhotoFilename);
+      }
+    } catch (e) {}
+
+    // --- Lightweight Analytics & Popular Design Tracker (GA4 / Meta Pixel / dataLayer + localStorage) ---
+    const STATS_KEY = 'sj_analytics_v1';
+    function loadStats() {
+      try { return JSON.parse(localStorage.getItem(STATS_KEY) || '{}') || {}; } catch (e) { return {}; }
+    }
+    function saveStats(st) {
+      try { localStorage.setItem(STATS_KEY, JSON.stringify(st)); } catch (e) {}
+    }
+    function sjTrackEvent(eventName, payload) {
+      const data = Object.assign({ event: eventName, ts: Date.now() }, payload || {});
+      try {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push(data);
+      } catch (e) {}
+      try {
+        if (typeof window.gtag === 'function') window.gtag('event', eventName, payload || {});
+      } catch (e) {}
+      try {
+        if (typeof window.fbq === 'function') {
+          if (eventName === 'whatsapp_click') window.fbq('track', 'Contact', payload || {});
+          else window.fbq('trackCustom', eventName, payload || {});
+        }
+      } catch (e) {}
+      const st = loadStats();
+      st.counts = st.counts || {};
+      st.counts[eventName] = (st.counts[eventName] || 0) + 1;
+      if (payload && payload.item_id) {
+        if (eventName === 'view_item') {
+          st.views = st.views || {};
+          st.views[payload.item_id] = (st.views[payload.item_id] || 0) + 1;
+        } else if (eventName === 'whatsapp_click') {
+          st.wa = st.wa || {};
+          st.wa[payload.item_id] = (st.wa[payload.item_id] || 0) + 1;
+        }
+      }
+      saveStats(st);
+    }
+    window.SJ_STATS = function () {
+      const st = loadStats();
+      const top = (obj) => Object.entries(obj || {}).sort((a, b) => b[1] - a[1]).slice(0, 10);
+      return { counts: st.counts || {}, topViewed: top(st.views), topWhatsApp: top(st.wa) };
+    };
+
+    // --- Recently Viewed Strip (localStorage) ---
+    const RECENT_KEY = 'sj_recently_viewed_v1';
+    let recentIds = [];
+    try {
+      const rr = localStorage.getItem(RECENT_KEY);
+      if (rr) recentIds = (JSON.parse(rr) || []).filter(Boolean).slice(0, 10);
+    } catch (e) {}
+    function pushRecent(id) {
+      if (!id) return;
+      recentIds = [id, ...recentIds.filter(x => x !== id)].slice(0, 10);
+      try { localStorage.setItem(RECENT_KEY, JSON.stringify(recentIds)); } catch (e) {}
+      renderRecentStrip();
+    }
+    function renderRecentStrip() {
+      const wrap = document.getElementById('sjRecentStrip');
+      const list = document.getElementById('sjRecentList');
+      if (!wrap || !list) return;
+      const items = recentIds.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
+      if (!items.length) { wrap.hidden = true; list.innerHTML = ''; return; }
+      wrap.hidden = false;
+      list.innerHTML = items.map(it => {
+        const isD = it.metal === 'diamond';
+        const priceStr = isD ? fmtBDT(it.price) : fmtBDT(calcGoldPricing(it).total);
+        return `<button type="button" class="sj-recent-chip${isD ? ' diamond' : ''}" data-recent="${escHtml(it.id)}">
+          <span class="sj-rc-cat">${escHtml(it.category)}</span>
+          <span class="sj-rc-meta">${escHtml(it.id)} · ${priceStr}</span>
+        </button>`;
+      }).join('');
+      list.querySelectorAll('[data-recent]').forEach(btn => {
+        btn.addEventListener('click', () => openQuickView(btn.dataset.recent));
+      });
+    }
+    const recentClearBtn = document.getElementById('sjRecentClearBtn');
+    if (recentClearBtn) {
+      recentClearBtn.addEventListener('click', () => {
+        recentIds = [];
+        try { localStorage.removeItem(RECENT_KEY); } catch (e) {}
+        renderRecentStrip();
+      });
+    }
+
+    // --- Safe Search Keyword Highlight ---
+    function highlightTerm(text, query) {
+      const safeText = escHtml(text);
+      const q = String(query || '').trim();
+      if (!q || q.length < 1) return safeText;
+      const escQ = escHtml(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      try {
+        return safeText.replace(new RegExp('(' + escQ + ')', 'gi'), '<mark class="sj-hl">$1</mark>');
+      } catch (e) {
+        return safeText;
+      }
+    }
+
+    // --- Shareable Category / Metal URL Hash Sync ---
+    function syncFilterHash() {
+      const parts = [];
+      if (state.metal && state.metal !== 'all') parts.push('metal=' + encodeURIComponent(state.metal));
+      if (state.category && state.category !== 'all') parts.push('cat=' + encodeURIComponent(state.category));
+      const nextHash = parts.length ? '#' + parts.join('&') : '';
+      const curHash = window.location.hash || '';
+      if (curHash.startsWith('#wishlist=')) return;
+      if (curHash !== nextHash) {
+        try {
+          if (nextHash) history.replaceState(null, '', nextHash);
+          else if (curHash.includes('cat=') || curHash.includes('metal=')) history.replaceState(null, '', window.location.pathname + window.location.search);
+        } catch (e) {}
+      }
+    }
     let state = {
       metal: 'all',
       category: 'all',
@@ -341,6 +615,10 @@
       origin: 'all',
       priceRange: 'all',
       gramRange: 'all',
+      gramMin: null,
+      gramMax: null,
+      priceMin: null,
+      priceMax: null,
       search: '',
       sort: 'featured',
       shownGold: PAGE_SIZE_PER_SECTION,
@@ -377,6 +655,7 @@
           state.category = btn.dataset.cat;
           state.shownGold = PAGE_SIZE_PER_SECTION;
           state.shownDiamond = PAGE_SIZE_PER_SECTION;
+          syncFilterHash();
           renderAll();
         });
       });
@@ -388,30 +667,41 @@
         if (state.category !== 'all' && item.category !== state.category) return false;
         if (state.purity !== 'all' && item.purity !== state.purity) return false;
         if (state.origin !== 'all' && item.origin !== state.origin) return false;
-        if (state.gramRange !== 'all' && item.metal === 'gold') {
+        if (item.metal === 'gold' && (state.gramRange !== 'all' || state.gramMin !== null || state.gramMax !== null)) {
           const w = item.weightGrams || 0;
           if (state.gramRange === 'under5' && w >= 5) return false;
           if (state.gramRange === '5to10' && (w < 5 || w > 10)) return false;
           if (state.gramRange === '10to20' && (w <= 10 || w > 20)) return false;
           if (state.gramRange === '20to30' && (w <= 20 || w > 30)) return false;
           if (state.gramRange === 'over30' && w <= 30) return false;
+          if (state.gramMin !== null && w < state.gramMin) return false;
+          if (state.gramMax !== null && w > state.gramMax) return false;
         }
-        if (state.priceRange !== 'all') {
+        if (state.priceRange !== 'all' || state.priceMin !== null || state.priceMax !== null) {
           const p = item.metal === 'diamond' ? (item.price || 0) : calcGoldPricing(item).total;
           if (state.priceRange === 'under50' && p >= 50000) return false;
           if (state.priceRange === '50to100' && (p < 50000 || p > 100000)) return false;
           if (state.priceRange === '100to200' && (p <= 100000 || p > 200000)) return false;
           if (state.priceRange === '200to500' && (p <= 200000 || p > 500000)) return false;
           if (state.priceRange === 'over500' && p <= 500000) return false;
+          if (state.priceMin !== null && p < state.priceMin) return false;
+          if (state.priceMax !== null && p > state.priceMax) return false;
         }
         if (q && !(item.id.toLowerCase().includes(q) || item.category.toLowerCase().includes(q) || (item.origin || '').toLowerCase().includes(q))) return false;
         return true;
       });
+      const hasPhotoRank = (p) => {
+        const up = String(p.id || '').toUpperCase();
+        if (photoLoadedSet.has(up) || photoLoadedSet.has(p.id) || p.hasPhoto === true) return 1;
+        if (p.image && /^https?:\/\//i.test(String(p.image).trim())) return 1;
+        return 0;
+      };
       if (state.sort === 'code') res.sort((a, b) => a.id.localeCompare(b.id));
       else if (state.sort === 'category') res.sort((a, b) => a.category.localeCompare(b.category) || a.id.localeCompare(b.id));
       else if (state.sort === 'price_asc') res.sort((a, b) => (a.metal === 'diamond' ? a.price : calcGoldPricing(a).total) - (b.metal === 'diamond' ? b.price : calcGoldPricing(b).total));
       else if (state.sort === 'price_desc') res.sort((a, b) => (b.metal === 'diamond' ? b.price : calcGoldPricing(b).total) - (a.metal === 'diamond' ? a.price : calcGoldPricing(a).total));
-      else res.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+      else if (state.sort === 'photos') res.sort((a, b) => hasPhotoRank(b) - hasPhotoRank(a) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || a.id.localeCompare(b.id));
+      else res.sort((a, b) => hasPhotoRank(b) - hasPhotoRank(a) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
       return res;
     }
 
@@ -432,6 +722,8 @@
         if (/^[a-z0-9_\-./]+$/i.test(raw)) return '../' + raw.replace(/^\.\/+/, '');
         return '';
       }
+      const exactFn = photoExactFileMap.get(String(item.id).toUpperCase());
+      if (exactFn) return `../images/collections/${encodeURIComponent(exactFn)}`;
       return `../images/collections/${encodeURIComponent(item.id)}.webp`;
     }
 
@@ -449,10 +741,11 @@
       }
       const isRemote = /^https?:\/\//i.test(src) || /^data:/i.test(src);
       const baseStem = isRemote ? '' : src.replace(/\.(webp|jpg|jpeg|png|avif|gif)$/i, '');
-      const initialSrc = baseStem ? (baseStem + '.webp') : src;
+      const exactExtMatch = src.match(/\.(webp|jpg|jpeg|png)$/i);
+      const initialSrc = baseStem ? (photoExactFileMap.has(String(item.id).toUpperCase()) && exactExtMatch ? src : (baseStem + '.webp')) : src;
       const baseAttr = baseStem ? ` data-base="${escHtml(baseStem)}" data-try="0"` : '';
       return `<div class="sj-media-wrap">
-        <img class="sj-prod-photo" src="${escHtml(initialSrc)}" alt="${escHtml(item.category + ' - ' + item.id)}" loading="lazy" decoding="async" data-fb="1"${baseAttr}>
+        <img class="sj-prod-photo" src="${escHtml(initialSrc)}" alt="${escHtml(item.category + ' - ' + item.id)}" loading="lazy" decoding="async" data-fb="1" data-pid="${escHtml(item.id)}"${baseAttr}>
         ${fbInner}
       </div>`;
     }
@@ -485,15 +778,15 @@
           <button type="button" class="sj-heart-btn${isSaved ? ' saved' : ''}" data-save="${escHtml(item.id)}" aria-label="Save design">${heartSvg(isSaved)}</button>
           ${renderProductMedia(item, false)}
           ${item.origin ? `<span class="sj-origin-tag">${escHtml(item.origin)}</span>` : ''}
-          <span class="sj-prod-code">${escHtml(item.id)}</span>
+          <span class="sj-prod-code">${highlightTerm(item.id, state.search)}</span>
         </div>
         <div class="sj-prod-info">
           <div class="sj-prod-cat">${isD ? 'Diamond' : 'Gold'}</div>
-          <h3 class="sj-prod-name">${escHtml(item.category)}</h3>
+          <h3 class="sj-prod-name">${highlightTerm(item.category, state.search)}</h3>
           ${detailHtml}
           <div class="sj-prod-actions">
             <button type="button" class="sj-card-btn" data-qv="${escHtml(item.id)}">Details</button>
-            <a class="sj-card-btn ${isD ? 'sj-card-order' : 'sj-card-ask'}" href="${waLink(item)}" target="_blank" rel="noopener noreferrer">${isD ? 'Order Now' : 'Ask Price'}</a>
+            <a class="sj-card-btn ${isD ? 'sj-card-order' : 'sj-card-ask'}" data-wa-track="${escHtml(item.id)}" href="${waLink(item)}" target="_blank" rel="noopener noreferrer">Order Now</a>
           </div>
         </div>
       </article>`;
@@ -569,8 +862,16 @@
 
       const qvWa = document.getElementById('sjQvWa');
       qvWa.href = waLink(item);
-      qvWa.textContent = isD ? 'Order Now' : 'Ask Price';
+      qvWa.textContent = 'Order Now';
       activeQvId = item.id;
+      pushRecent(item.id);
+      sjTrackEvent('view_item', { item_id: item.id, category: item.category, metal: item.metal, purity: item.purity });
+      const qrBoxEl = document.getElementById('sjQvQrBox');
+      const qrBtnEl = document.getElementById('sjQvQrBtn');
+      const qrCodeEl = document.getElementById('sjQvQrCodeText');
+      if (qrBoxEl) qrBoxEl.hidden = true;
+      if (qrBtnEl) qrBtnEl.textContent = 'QR Code';
+      if (qrCodeEl) qrCodeEl.textContent = item.id;
       try { history.replaceState(null, '', '#' + item.id); } catch (e) {}
       const ov = document.getElementById('sjQvOverlay');
       ov.classList.add('open');
@@ -699,6 +1000,7 @@
           b.classList.toggle('active', act);
           b.setAttribute('aria-selected', act ? 'true' : 'false');
         });
+        syncFilterHash();
         renderAll();
       });
     });
@@ -714,7 +1016,61 @@
         renderAll();
       });
     }
-    document.getElementById('sjPriceRange').addEventListener('change', e => { state.priceRange = e.target.value; renderAll(); });
+    const priceSel = document.getElementById('sjPriceRange');
+    const gMinInp = document.getElementById('sjGramMin');
+    const gMaxInp = document.getElementById('sjGramMax');
+    const pMinInp = document.getElementById('sjPriceMin');
+    const pMaxInp = document.getElementById('sjPriceMax');
+    function parseOptNum(v) {
+      const s = String(v == null ? '' : v).trim();
+      if (s === '') return null;
+      const n = parseFloat(s);
+      return Number.isFinite(n) && n >= 0 ? n : null;
+    }
+    if (priceSel) {
+      priceSel.addEventListener('change', e => {
+        state.priceRange = e.target.value;
+        if (e.target.value !== 'all') {
+          state.priceMin = null; state.priceMax = null;
+          if (pMinInp) pMinInp.value = '';
+          if (pMaxInp) pMaxInp.value = '';
+        }
+        renderAll();
+      });
+    }
+    if (gramSel) {
+      gramSel.addEventListener('change', e => {
+        if (e.target.value !== 'all') {
+          state.gramMin = null; state.gramMax = null;
+          if (gMinInp) gMinInp.value = '';
+          if (gMaxInp) gMaxInp.value = '';
+        }
+      });
+    }
+    [gMinInp, gMaxInp].forEach(inp => {
+      if (!inp) return;
+      inp.addEventListener('input', () => {
+        state.gramMin = parseOptNum(gMinInp ? gMinInp.value : '');
+        state.gramMax = parseOptNum(gMaxInp ? gMaxInp.value : '');
+        if ((state.gramMin !== null || state.gramMax !== null) && gramSel && gramSel.value !== 'all') {
+          state.gramRange = 'all';
+          gramSel.value = 'all';
+        }
+        renderAll();
+      });
+    });
+    [pMinInp, pMaxInp].forEach(inp => {
+      if (!inp) return;
+      inp.addEventListener('input', () => {
+        state.priceMin = parseOptNum(pMinInp ? pMinInp.value : '');
+        state.priceMax = parseOptNum(pMaxInp ? pMaxInp.value : '');
+        if ((state.priceMin !== null || state.priceMax !== null) && priceSel && priceSel.value !== 'all') {
+          state.priceRange = 'all';
+          priceSel.value = 'all';
+        }
+        renderAll();
+      });
+    });
     document.getElementById('sjOpenSavedBtn').addEventListener('click', openSavedModal);
     document.getElementById('sjSavedClose').addEventListener('click', () => {
       document.getElementById('sjSavedOverlay').classList.remove('open');
@@ -785,12 +1141,264 @@
         setTimeout(() => { copyLinkBtn.textContent = 'Copy Link'; }, 1500);
       });
     }
+    const qrBtn = document.getElementById('sjQvQrBtn');
+    const qrBox = document.getElementById('sjQvQrBox');
+    const qrImg = document.getElementById('sjQvQrImg');
+    const qrDl = document.getElementById('sjQvQrDownload');
+    const qrHide = document.getElementById('sjQvQrHide');
+    function hideQrBox() {
+      if (qrBox) qrBox.hidden = true;
+      if (qrBtn) qrBtn.textContent = 'QR Code';
+    }
+    if (qrBtn && qrBox && qrImg && qrDl) {
+      qrBtn.addEventListener('click', () => {
+        if (!activeQvId) return;
+        if (!qrBox.hidden) { hideQrBox(); return; }
+        const targetUrl = 'https://sultanjewellers.github.io/collections/#' + encodeURIComponent(activeQvId);
+        const qrApiUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=12&data=' + encodeURIComponent(targetUrl);
+        qrImg.src = qrApiUrl;
+        qrImg.alt = 'QR Code for ' + activeQvId;
+        qrDl.href = qrApiUrl;
+        qrDl.setAttribute('download', 'SJ-' + activeQvId + '-QR.png');
+        const qrCodeTxt = document.getElementById('sjQvQrCodeText');
+        if (qrCodeTxt) qrCodeTxt.textContent = activeQvId;
+        qrBox.hidden = false;
+        qrBtn.textContent = 'Hide QR';
+      });
+      qrDl.addEventListener('click', async (e) => {
+        if (!activeQvId || !qrDl.href || qrDl.href === '#') return;
+        try {
+          const resp = await fetch(qrDl.href);
+          if (!resp.ok) return;
+          e.preventDefault();
+          const blob = await resp.blob();
+          const objUrl = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = objUrl;
+          a.download = 'SJ-' + activeQvId + '-QR.png';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(objUrl), 2500);
+        } catch (_) { /* falls back to opening href in new tab */ }
+      });
+    }
+    if (qrHide) qrHide.addEventListener('click', hideQrBox);
+
+    // Track WhatsApp clicks globally (cards, Quick View, Wishlist)
+    document.addEventListener('click', (e) => {
+      const a = e.target && e.target.closest ? e.target.closest('a[data-wa-track], #sjQvWa, #sjSavedWaBtn') : null;
+      if (!a) return;
+      const itemId = a.dataset && a.dataset.waTrack ? a.dataset.waTrack : (a.id === 'sjQvWa' ? activeQvId : 'wishlist_bulk');
+      const prod = PRODUCTS.find(p => p.id === itemId);
+      sjTrackEvent('whatsapp_click', {
+        item_id: itemId || '',
+        source: a.id === 'sjQvWa' ? 'quick_view' : (a.id === 'sjSavedWaBtn' ? 'wishlist' : 'card'),
+        category: prod ? prod.category : '',
+        metal: prod ? prod.metal : ''
+      });
+    });
+
+    // Track QR Code opens
+    if (qrBtn) {
+      qrBtn.addEventListener('click', () => {
+        if (qrBox && !qrBox.hidden && activeQvId) {
+          sjTrackEvent('qr_open', { item_id: activeQvId });
+        }
+      });
+    }
+
+    // --- Shareable Product Card (PNG) Generator via HTML5 Canvas ---
+    function showMiniToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._sjToastTimer);
+      window._sjToastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+    const shareCardBtn = document.getElementById('sjQvCardBtn');
+    if (shareCardBtn) {
+      shareCardBtn.addEventListener('click', () => {
+        const item = PRODUCTS.find(p => p.id === activeQvId);
+        if (!item) return;
+        const isD = item.metal === 'diamond';
+        const W = 1080, H = 1350;
+        const canvas = document.createElement('canvas');
+        canvas.width = W; canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        // Background obsidian gradient
+        const bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, '#0d1322');
+        bg.addColorStop(1, '#05070d');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Soft top glow
+        const glow = ctx.createRadialGradient(W / 2, 260, 40, W / 2, 260, 520);
+        glow.addColorStop(0, isD ? 'rgba(147,197,253,0.22)' : 'rgba(212,175,55,0.22)');
+        glow.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, W, H);
+
+        // Elegant frame border
+        ctx.strokeStyle = isD ? 'rgba(191,219,254,0.45)' : 'rgba(212,175,55,0.48)';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(42, 42, W - 84, H - 84);
+        ctx.strokeStyle = isD ? 'rgba(191,219,254,0.2)' : 'rgba(212,175,55,0.2)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(56, 56, W - 112, H - 112);
+
+        // Brand Header
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#f3dc93';
+        ctx.font = '700 44px Georgia, serif';
+        ctx.fillText('SULTAN JEWELLERS', W / 2, 138);
+        ctx.fillStyle = '#b9c0cf';
+        ctx.font = '600 22px system-ui, sans-serif';
+        ctx.fillText('GOLD & DIAMOND  ·  MIRPUR 10, DHAKA', W / 2, 178);
+
+        // Photo Box
+        const boxX = 140, boxY = 230, boxW = W - 280, boxH = 560;
+        ctx.fillStyle = '#080c15';
+        ctx.fillRect(boxX, boxY, boxW, boxH);
+        ctx.strokeStyle = isD ? 'rgba(147,197,253,0.38)' : 'rgba(212,175,55,0.38)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(boxX, boxY, boxW, boxH);
+
+        const drawFooterAndDownload = () => {
+          ctx.fillStyle = isD ? '#93c5fd' : '#f0d27a';
+          ctx.font = '700 24px system-ui, sans-serif';
+          ctx.fillText((isD ? 'DIAMOND' : 'GOLD') + '  ·  ' + item.purity + '  ·  ' + item.id, W / 2, 858);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '700 56px Georgia, serif';
+          ctx.fillText(item.category, W / 2, 932);
+
+          const priceStr = isD ? fmtBDT(item.price) : fmtBDT(calcGoldPricing(item).total);
+          ctx.fillStyle = isD ? '#dbeafe' : '#f3dc93';
+          ctx.font = '800 62px system-ui, sans-serif';
+          ctx.fillText(priceStr, W / 2, 1022);
+
+          ctx.fillStyle = '#9aa4b8';
+          ctx.font = '500 24px system-ui, sans-serif';
+          if (isD) {
+            ctx.fillText('GWT: ' + item.gwt + '   |   NWT: ' + item.nwt + '   |   DWT: ' + item.dwt, W / 2, 1078);
+            ctx.fillText('Hallmarked 18K · Certified Natural Diamond', W / 2, 1118);
+          } else {
+            ctx.fillText('Net Weight: ' + item.weightGrams.toFixed(2) + ' g  (Incl. ' + GOLD_MAKING_PCT + '% Making)', W / 2, 1078);
+            ctx.fillText('Estimated Live Gold Price', W / 2, 1118);
+          }
+
+          ctx.strokeStyle = isD ? 'rgba(147,197,253,0.35)' : 'rgba(212,175,55,0.35)';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(220, 1168); ctx.lineTo(W - 220, 1168); ctx.stroke();
+
+          ctx.fillStyle = '#e2e8f0';
+          ctx.font = '600 26px system-ui, sans-serif';
+          ctx.fillText('WhatsApp / Hotline: +8801806-969544', W / 2, 1218);
+          ctx.fillStyle = '#9aa4b8';
+          ctx.font = '500 21px system-ui, sans-serif';
+          ctx.fillText('BAJUS Member 01611  ·  sultanjewellers.github.io', W / 2, 1260);
+
+          try {
+            const url = canvas.toDataURL('image/png');
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'SJ-' + item.id + '-Card.png';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            sjTrackEvent('share_card_download', { item_id: item.id, metal: item.metal });
+            showMiniToast('Share card downloaded!');
+          } catch (err) {
+            showMiniToast('Could not export card image');
+          }
+        };
+
+        const qvPhoto = document.querySelector('#sjQvImg img.sj-prod-photo');
+        if (qvPhoto && qvPhoto.complete && qvPhoto.naturalWidth > 0 && qvPhoto.style.display !== 'none') {
+          try {
+            const ratio = Math.min(boxW / qvPhoto.naturalWidth, boxH / qvPhoto.naturalHeight);
+            const dw = qvPhoto.naturalWidth * ratio;
+            const dh = qvPhoto.naturalHeight * ratio;
+            ctx.drawImage(qvPhoto, boxX + (boxW - dw) / 2, boxY + (boxH - dh) / 2, dw, dh);
+            canvas.toDataURL('image/png');
+            drawFooterAndDownload();
+            return;
+          } catch (e) {
+            ctx.fillStyle = '#080c15';
+            ctx.fillRect(boxX + 2, boxY + 2, boxW - 4, boxH - 4);
+          }
+        }
+        ctx.fillStyle = isD ? '#dbeafe' : '#f0d27a';
+        ctx.font = '700 42px Georgia, serif';
+        ctx.fillText('SULTAN JEWELLERS', W / 2, boxY + boxH / 2 - 14);
+        ctx.fillStyle = '#b9c0cf';
+        ctx.font = '600 28px system-ui, sans-serif';
+        ctx.fillText(item.category.toUpperCase(), W / 2, boxY + boxH / 2 + 40);
+        drawFooterAndDownload();
+      });
+    }
+
+    // --- Shareable Wishlist Link ---
+    const savedShareBtn = document.getElementById('sjSavedShareBtn');
+    if (savedShareBtn) {
+      savedShareBtn.addEventListener('click', () => {
+        if (!savedIds.length) { showMiniToast('No saved designs yet'); return; }
+        const shareUrl = 'https://sultanjewellers.github.io/collections/#wishlist=' + encodeURIComponent(savedIds.join(','));
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).catch(() => {});
+        }
+        savedShareBtn.textContent = 'Link Copied!';
+        showMiniToast('Wishlist link copied!');
+        setTimeout(() => { savedShareBtn.textContent = 'Share Link'; }, 1600);
+      });
+    }
+
+    // --- Parse initial URL Hash (#cat=, #metal=, #wishlist=, #CODE) ---
+    function applyInitialHashParams() {
+      const rawHash = (window.location.hash || '').replace(/^#/, '').trim();
+      if (!rawHash) return '';
+      if (rawHash.startsWith('wishlist=')) {
+        const codes = decodeURIComponent(rawHash.slice(9)).split(',').map(s => s.trim().toUpperCase()).filter(Boolean);
+        let added = 0;
+        codes.forEach(c => {
+          const found = PRODUCTS.find(p => p.id.toUpperCase() === c);
+          if (found && !savedIds.includes(found.id)) { savedIds.push(found.id); added++; }
+        });
+        if (added > 0 || codes.length > 0) {
+          saveSavedIds();
+          updateSavedBadge();
+          setTimeout(() => { openSavedModal(); }, 180);
+        }
+        return '';
+      }
+      if (rawHash.includes('=')) {
+        const params = new URLSearchParams(rawHash);
+        const m = (params.get('metal') || '').toLowerCase();
+        const c = params.get('cat') || '';
+        if (m === 'gold' || m === 'diamond' || m === 'all') {
+          state.metal = m;
+          document.querySelectorAll('.sj-metal-btn').forEach(b => b.classList.toggle('active', b.dataset.metal === m));
+          renderCatChips();
+        }
+        if (c) {
+          state.category = c;
+          renderCatChips();
+        }
+        return '';
+      }
+      return rawHash.toUpperCase();
+    }
+    const _initProdCode = applyInitialHashParams();
+    renderRecentStrip();
     renderAll();
 
     // Auto-open design popup if URL has #CODE hash (e.g. #DRIN000001)
-    const initHash = (window.location.hash || '').replace('#', '').trim().toUpperCase();
-    if (initHash && PRODUCTS.some(p => p.id.toUpperCase() === initHash)) {
-      const matched = PRODUCTS.find(p => p.id.toUpperCase() === initHash);
+    if (_initProdCode && PRODUCTS.some(p => p.id.toUpperCase() === _initProdCode)) {
+      const matched = PRODUCTS.find(p => p.id.toUpperCase() === _initProdCode);
       if (matched) openQuickView(matched.id);
     }
 
@@ -933,6 +1541,94 @@
       }
     }
 
+
+    // Track confirmed loaded product photos so Photos First / Featured float them to the top
+    document.addEventListener('load', function (e) {
+      const img = e.target;
+      if (img && img.tagName === 'IMG' && img.dataset && img.dataset.fb === '1' && img.dataset.pid) {
+        const pid = String(img.dataset.pid).toUpperCase();
+        if (!photoLoadedSet.has(pid)) {
+          photoLoadedSet.add(pid);
+          if ((state.sort === 'featured' || state.sort === 'photos') && img.closest && img.closest('#sjSectionsHost')) {
+            clearTimeout(photoResortTimer);
+            photoResortTimer = setTimeout(() => { renderAll(); }, 280);
+          }
+        }
+      }
+    }, true);
+
+
+    // Auto-discover ALL uploaded product photos from GitHub repository folder so images ALWAYS float to the top immediately
+    async function discoverUploadedPhotos() {
+      const applyFiles = (files) => {
+        let added = 0;
+        files.forEach(fn => { if (registerPhotoFilename(fn)) added++; });
+        if (added > 0 && (state.sort === 'featured' || state.sort === 'photos')) {
+          renderAll();
+        }
+      };
+      // Check fresh cache first (10 min TTL)
+      try {
+        const cached = JSON.parse(localStorage.getItem(GH_PHOTOS_CACHE_KEY) || 'null');
+        if (cached && Array.isArray(cached.files) && (Date.now() - (cached.ts || 0)) < 600000 && cached.files.length > 0) {
+          applyFiles(cached.files);
+          return;
+        }
+      } catch (e) {}
+
+      // Fetch live directory listing from GitHub Pages repo
+      if (location.protocol !== 'file:') {
+        try {
+          const resp = await fetch('https://api.github.com/repos/sultanjewellers/sultanjewellers.github.io/contents/images/collections', {
+            headers: { 'Accept': 'application/vnd.github+json' }
+          });
+          if (resp.ok) {
+            const items = await resp.json();
+            if (Array.isArray(items)) {
+              const files = items
+                .filter(x => x && x.type === 'file' && typeof x.name === 'string' && /\.(webp|jpg|jpeg|png)$/i.test(x.name))
+                .map(x => x.name);
+              try {
+                localStorage.setItem(GH_PHOTOS_CACHE_KEY, JSON.stringify({ ts: Date.now(), files }));
+              } catch (e) {}
+              applyFiles(files);
+              return;
+            }
+          }
+        } catch (e) { /* fallback below */ }
+        // Fallback: Git Trees API (handles >1000 images cleanly)
+        try {
+          const tResp = await fetch('https://api.github.com/repos/sultanjewellers/sultanjewellers.github.io/git/trees/HEAD?recursive=1', {
+            headers: { 'Accept': 'application/vnd.github+json' }
+          });
+          if (tResp.ok) {
+            const tData = await tResp.json();
+            if (tData && Array.isArray(tData.tree)) {
+              const files = tData.tree
+                .filter(x => x && x.type === 'blob' && typeof x.path === 'string' && x.path.startsWith('images/collections/') && /\.(webp|jpg|jpeg|png)$/i.test(x.path))
+                .map(x => x.path.slice('images/collections/'.length))
+                .filter(fn => fn && !fn.includes('/'));
+              if (files.length > 0) {
+                try {
+                  localStorage.setItem(GH_PHOTOS_CACHE_KEY, JSON.stringify({ ts: Date.now(), files }));
+                } catch (e) {}
+                applyFiles(files);
+                return;
+              }
+            }
+          }
+        } catch (e) { /* fallback below */ }
+        // Optional local manifest fallback if GitHub API is rate-limited
+        try {
+          const mResp = await fetch('../images/collections/photos.json');
+          if (mResp.ok) {
+            const list = await mResp.json();
+            if (Array.isArray(list)) applyFiles(list);
+          }
+        } catch (e) {}
+      }
+    }
+    discoverUploadedPhotos();
 
     // Multi-extension auto photo loader (.webp -> .jpg -> .jpeg -> .png -> branded fallback)
     const PHOTO_EXTS = ['webp', 'jpg', 'jpeg', 'png'];
@@ -1143,6 +1839,67 @@
     setTimeout(() => syncGoldPricesFromLivePopup(false), 900);
     setTimeout(() => syncGoldPricesFromLivePopup(false), 2600);
     setTimeout(() => syncGoldPricesFromLivePopup(false), 4500);
+
+
+    // Collapsible Filter Panel toggle + active filter badge
+    const filterToggleBtn = document.getElementById('sjFilterToggleBtn');
+    const filterPanel = document.getElementById('sjFilterPanel');
+    const filterBadge = document.getElementById('sjFilterBadge');
+    const filterClearBtn = document.getElementById('sjFilterClearBtn');
+
+    function updateFilterBadge() {
+      if (!filterBadge) return;
+      let cnt = 0;
+      if (state.purity !== 'all') cnt++;
+      if (state.origin !== 'all') cnt++;
+      if (state.gramRange !== 'all' || state.gramMin !== null || state.gramMax !== null) cnt++;
+      if (state.priceRange !== 'all' || state.priceMin !== null || state.priceMax !== null) cnt++;
+      if (state.category !== 'all') cnt++;
+      if (state.sort !== 'featured') cnt++;
+      filterBadge.textContent = String(cnt);
+      filterBadge.hidden = cnt === 0;
+    }
+
+    if (filterToggleBtn && filterPanel) {
+      filterToggleBtn.addEventListener('click', () => {
+        const isOpen = !filterPanel.hidden;
+        filterPanel.hidden = isOpen;
+        filterToggleBtn.setAttribute('aria-expanded', String(!isOpen));
+        filterToggleBtn.classList.toggle('is-open', !isOpen);
+      });
+    }
+
+    if (filterClearBtn) {
+      filterClearBtn.addEventListener('click', () => {
+        state.category = 'all';
+        state.purity = 'all';
+        state.origin = 'all';
+        state.gramRange = 'all';
+        state.priceRange = 'all';
+        state.gramMin = null;
+        state.gramMax = null;
+        state.priceMin = null;
+        state.priceMax = null;
+        ['sjGramMin', 'sjGramMax', 'sjPriceMin', 'sjPriceMax'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+        state.sort = 'featured';
+        state.search = '';
+        state.shownGold = PAGE_SIZE_PER_SECTION;
+        state.shownDiamond = PAGE_SIZE_PER_SECTION;
+        ['sjPurity', 'sjOrigin', 'sjGramRange', 'sjPriceRange'].forEach(id => {
+          const el = document.getElementById(id); if (el) el.value = 'all';
+        });
+        const sortEl = document.getElementById('sjSort'); if (sortEl) sortEl.value = 'featured';
+        const srchEl = document.getElementById('sjSearch'); if (srchEl) srchEl.value = '';
+        renderAll();
+      });
+    }
+
+    const _origRenderAll = renderAll;
+    renderAll = function () {
+      _origRenderAll();
+      updateFilterBadge();
+    };
+    updateFilterBadge();
 
     loadGoogleSheetProducts();
   })();
