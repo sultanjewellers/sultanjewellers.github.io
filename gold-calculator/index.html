@@ -86,6 +86,25 @@
   }
   </script>
   <link rel="stylesheet" href="../css/styles.css" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://gprice-image.ai.studio https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://gprice-image.ai.studio; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://api.github.com https://api.qrserver.com https://gprice-image.ai.studio https://www.google-analytics.com; frame-src 'self' https:; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gold Calculator BD (Vori Ana Roti Point to Gram) | Sultan Jewellers" />
+  <meta name="twitter:description" content="Calculate 22K, 21K, 18K & Traditional Gold prices in Bangladesh with Vori/Ana/Roti/Point to Gram conversion, making charge, VAT & old gold exchange." />
+  <meta name="twitter:image" content="https://sultanjewellers.github.io/images/sultan-jewellers-cover.webp" />
+  <meta name="geo.region" content="BD-13" />
+  <meta name="geo.placename" content="Mirpur 10, Dhaka" />
+  <meta property="og:locale" content="en_BD" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sultanjewellers.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "Gold Calculator", "item": "https://sultanjewellers.github.io/gold-calculator/" }
+    ]
+  }
+  </script>
 </head>
 <body id="top">
   <header class="topbar">
@@ -631,20 +650,20 @@
     }
 
     function gramsToVarp(grams) {
-      let totalPoint = Math.round((num(grams) / GRAMS_PER_POINT) * 100) / 100;
+      const g = Math.max(0, num(grams));
+      let totalPoint = Math.round(g / GRAMS_PER_POINT);
       const v = Math.floor(totalPoint / 960);
       totalPoint -= v * 960;
       const a = Math.floor(totalPoint / 60);
       totalPoint -= a * 60;
       const r = Math.floor(totalPoint / 10);
-      const p = Math.round((totalPoint - r * 10) * 10) / 10;
+      const p = totalPoint - r * 10;
       return { v, a, r, p };
     }
 
     function fmtVarp(grams) {
       const { v, a, r, p } = gramsToVarp(grams);
-      const pStr = Number.isInteger(p) ? String(p) : p.toFixed(1);
-      return `${v}V ${a}A ${r}R ${pStr}P`;
+      return `${v}V ${a}A ${r}R ${p}P`;
     }
 
     function notify(msg) {
@@ -1317,7 +1336,7 @@
     setTimeout(() => syncFromLivePopup(false), 2600);
   })();
 </script>
-  <!-- বাটন -->
+    <!-- বাটন -->
 <button type="button" id="gpriceOpenBtn" class="gprice-open-btn">
   Live Gold Price
 </button>
@@ -1328,7 +1347,7 @@
     <button type="button" class="gprice-modal-close" id="gpriceModalClose" aria-label="Close">&times;</button>
     <div class="gprice-widget-wrap">
       <script src="https://gprice-image.ai.studio/widget.js" data-theme="dark" data-lang="en" data-unit="both" data-shop="সুলতান জুয়েলার্স" async></script>
-      </div>
+    </div>
   </div>
 </div>
 
@@ -1359,5 +1378,6 @@
     });
   })();
 </script>
+
 </body>
 </html>
