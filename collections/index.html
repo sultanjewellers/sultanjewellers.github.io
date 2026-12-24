@@ -422,15 +422,14 @@
     function gramsToVarp(grams) {
       const g = parseFloat(grams);
       if (!Number.isFinite(g) || g <= 0) return '0V 0A 0R 0P';
-      let totalPoint = Math.round((g / GRAMS_PER_POINT) * 10) / 10;
+      let totalPoint = Math.round(g / GRAMS_PER_POINT);
       const v = Math.floor(totalPoint / 960);
       totalPoint -= v * 960;
       const a = Math.floor(totalPoint / 60);
       totalPoint -= a * 60;
       const r = Math.floor(totalPoint / 10);
-      const p = Math.round((totalPoint - r * 10) * 10) / 10;
-      const pStr = Number.isInteger(p) ? String(p) : p.toFixed(1);
-      return `${v}V ${a}A ${r}R ${pStr}P`;
+      const p = totalPoint - r * 10;
+      return `${v}V ${a}A ${r}R ${p}P`;
     }
 
     /* =================================================================
