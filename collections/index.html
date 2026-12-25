@@ -1408,6 +1408,8 @@
           state.category = c;
           renderCatChips();
         }
+        const pCode = (params.get('product') || '').trim().toUpperCase();
+        if (pCode) return pCode;
         return '';
       }
       return rawHash.toUpperCase();
@@ -1596,8 +1598,25 @@
         }
       } catch (e) {}
 
-      // Fetch live directory listing from GitHub Pages repo
+      // Fetch photo manifest FIRST (same domain, NO GitHub API rate limit, works on every phone!)
       if (location.protocol !== 'file:') {
+        try {
+          const mResp = await fetch('../images/collections/photos.json', { cache: 'no-cache' });
+          if (mResp.ok) {
+            const list = await mResp.json();
+            if (Array.isArray(list) && list.length > 0) {
+              const files = list.filter(fn => typeof fn === 'string' && /\.(webp|jpg|jpeg|png)$/i.test(fn));
+              if (files.length > 0) {
+                try {
+                  localStorage.setItem(GH_PHOTOS_CACHE_KEY, JSON.stringify({ ts: Date.now(), files }));
+                } catch (e) {}
+                applyFiles(files);
+                return;
+              }
+            }
+          }
+        } catch (e) { /* fallback below */ }
+        // Fallback: GitHub Contents API (only when photos.json is empty/missing)
         try {
           const resp = await fetch('https://api.github.com/repos/sultanjewellers/sultanjewellers.github.io/contents/images/collections', {
             headers: { 'Accept': 'application/vnd.github+json' }
@@ -1608,11 +1627,13 @@
               const files = items
                 .filter(x => x && x.type === 'file' && typeof x.name === 'string' && /\.(webp|jpg|jpeg|png)$/i.test(x.name))
                 .map(x => x.name);
-              try {
-                localStorage.setItem(GH_PHOTOS_CACHE_KEY, JSON.stringify({ ts: Date.now(), files }));
-              } catch (e) {}
-              applyFiles(files);
-              return;
+              if (files.length > 0) {
+                try {
+                  localStorage.setItem(GH_PHOTOS_CACHE_KEY, JSON.stringify({ ts: Date.now(), files }));
+                } catch (e) {}
+                applyFiles(files);
+                return;
+              }
             }
           }
         } catch (e) { /* fallback below */ }
@@ -1636,14 +1657,6 @@
                 return;
               }
             }
-          }
-        } catch (e) { /* fallback below */ }
-        // Optional local manifest fallback if GitHub API is rate-limited
-        try {
-          const mResp = await fetch('../images/collections/photos.json');
-          if (mResp.ok) {
-            const list = await mResp.json();
-            if (Array.isArray(list)) applyFiles(list);
           }
         } catch (e) {}
       }
