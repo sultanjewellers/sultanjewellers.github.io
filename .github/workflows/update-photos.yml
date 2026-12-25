@@ -1,0 +1,51 @@
+name: Update Collection Photos Manifest
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - 'images/collections/**'
+      - '!images/collections/photos.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-photos-json:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate images/collections/photos.json
+        run: |
+          python3 - << 'PYEOF'
+          import json
+          from pathlib import Path
+
+          folder = Path("images/collections")
+          folder.mkdir(parents=True, exist_ok=True)
+          exts = {".webp", ".jpg", ".jpeg", ".png"}
+          files = sorted(
+              p.name for p in folder.iterdir()
+              if p.is_file() and p.suffix.lower() in exts
+          )
+          out = folder / "photos.json"
+          out.write_text(json.dumps(files, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(f"Wrote {len(files)} photo filename(s) to {out}")
+          PYEOF
+
+      - name: Commit & push photos.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images/collections/photos.json
+          if git diff --cached --quiet; then
+            echo "No changes to photos.json"
+          else
+            git commit -m "Auto-update images/collections/photos.json"
+            git push
+          fi
